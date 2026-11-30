@@ -153,8 +153,9 @@ export function createRequestHandler(ctx: RouterContext) {
       const method = req.method ?? 'GET';
 
       // Static uploaded images & candidate resumes
-      if (method === 'GET' && pathname.startsWith('/uploads/')) {
-        const rel = decodeURIComponent(pathname.replace(/^\/uploads\/?/, ''));
+      const effectivePath = pathname.startsWith('/api/uploads/') ? pathname.slice(4) : pathname;
+      if (method === 'GET' && effectivePath.startsWith('/uploads/')) {
+        const rel = decodeURIComponent(effectivePath.replace(/^\/uploads\/?/, ''));
         const safeRel = path.normalize(rel).replace(/^(\.\.(\/|\\|$))+/, '');
         const fullPath = path.join(ctx.config.storageLocalDir, safeRel);
         if (!fullPath.startsWith(ctx.config.storageLocalDir) || !fs.existsSync(fullPath) || fs.statSync(fullPath).isDirectory()) {
@@ -193,7 +194,7 @@ export function createRequestHandler(ctx: RouterContext) {
         });
       }
 
-      if (method === 'GET' && pathname === '/metrics') {
+      if (method === 'GET' && (pathname === '/metrics' || pathname === '/api/metrics')) {
         res.writeHead(200, { 'Content-Type': 'text/plain; version=0.0.4' });
         res.end(metrics.toPrometheusText());
         return;
