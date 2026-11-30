@@ -60,6 +60,18 @@ async function getHandler() {
 }
 
 export default async function handler(req, res) {
+  const rawUrl = req.url || '/';
+  const u = new URL(rawUrl, 'http://localhost');
+  const vpath = u.searchParams.get('__buddyPath');
+  if (vpath) {
+    u.searchParams.delete('__buddyPath');
+    const qs = u.searchParams.toString();
+    const targetPath =
+      u.pathname === '/api' || u.pathname === '/api/index' || u.pathname === '/api/index.mjs'
+        ? vpath
+        : u.pathname;
+    req.url = qs ? `${targetPath}?${qs}` : targetPath;
+  }
   const reqHandler = await getHandler();
   return reqHandler(req, res);
 }

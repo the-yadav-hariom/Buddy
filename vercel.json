@@ -5,9 +5,10 @@
   "buildCommand": "if [ -d client ]; then npm run build --prefix client; else npm run build --prefix ../client && mkdir -p client api && rm -rf client/dist api/_service && cp -r ../client/dist client/dist && cp -r ../api/_service api/_service; fi",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/health", "destination": "/api/health" },
-    { "source": "/metrics", "destination": "/api/metrics" },
-    { "source": "/uploads/(.*)", "destination": "/api/uploads/$1" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api?__buddyPath=/api/$1" },
+    { "source": "/health", "destination": "/api?__buddyPath=/health" },
+    { "source": "/metrics", "destination": "/api?__buddyPath=/metrics" },
+    { "source": "/uploads/(.*)", "destination": "/api?__buddyPath=/uploads/$1" },
+    { "source": "/((?!api/|uploads/|health|metrics).*)", "destination": "/index.html" }
   ]
 }
