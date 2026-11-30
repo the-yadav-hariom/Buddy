@@ -1,5 +1,7 @@
-# Exclude heavy Python InsightFace/OpenCV service (only for Docker Compose, not Vercel Serverless 500MB limit)
-face-service/
+# Exclude Python InsightFace/OpenCV files (Docker-only, avoids 601MB Python lambda)
+face-service/requirements.txt
+face-service/main.py
+face-service/Dockerfile
 stitch_zaika_smart_restaurant_system v/
 data/
 service/data/

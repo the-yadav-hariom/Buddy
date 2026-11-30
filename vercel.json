@@ -1,14 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm install --prefix client",
-  "buildCommand": "npm run build --prefix client",
+  "installCommand": "if [ -d client ]; then npm install --prefix client; else npm install --prefix ../client; fi",
+  "buildCommand": "if [ -d client ]; then npm run build --prefix client; else npm run build --prefix ../client && mkdir -p client && rm -rf client/dist api && cp -r ../client/dist client/dist && cp -r ../api api; fi",
   "outputDirectory": "client/dist",
-  "functions": {
-    "api/index.mjs": {
-      "maxDuration": 30
-    }
-  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.mjs" },
     { "source": "/health", "destination": "/api/index.mjs" },
