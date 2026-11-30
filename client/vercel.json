@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/|uploads/|health|metrics).*)",
       "destination": "/index.html"
     }
   ]
