@@ -1,8 +1,10 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    {
-      "source": "/((?!api/|uploads/|health|metrics).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index?__buddyPath=/api/$1" },
+    { "source": "/health", "destination": "/api/index?__buddyPath=/health" },
+    { "source": "/metrics", "destination": "/api/index?__buddyPath=/metrics" },
+    { "source": "/uploads/(.*)", "destination": "/api/index?__buddyPath=/uploads/$1" },
+    { "source": "/((?!api/|uploads/|health|metrics).*)", "destination": "/index.html" }
   ]
 }

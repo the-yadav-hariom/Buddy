@@ -1,7 +1,5 @@
 node_modules/
 dist/
-api/_service/
-face-service/api/_service/
 face-service/client/
 .env
 .env.local
