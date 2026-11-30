@@ -4,7 +4,7 @@
   "private": true,
   "description": "BUDDY Enterprise Real-Time Face Recognition, Candidate Registration & 4-Step Offer Platform",
   "scripts": {
-    "build": "npm --prefix client install && npm --prefix client run build && node scripts/build-api.mjs",
+    "build": "npm install --prefix client && npm run build --prefix client",
     "build:api": "node scripts/build-api.mjs",
     "start": "node service/src/index.ts",
     "dev": "npm --prefix client run dev",
