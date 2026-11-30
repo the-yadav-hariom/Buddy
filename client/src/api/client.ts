@@ -15,6 +15,15 @@ import type {
 
 let authToken: string | null = localStorage.getItem('buddy_jwt_token');
 
+const RAW_API_BASE =
+  (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_BASE_URL ?? '';
+const API_BASE = RAW_API_BASE.replace(/\/+$/, '');
+
+export function resolveApiUrl(url: string): string {
+  if (!API_BASE || /^https?:\/\//i.test(url)) return url;
+  return `${API_BASE}${url.startsWith('/') ? url : `/${url}`}`;
+}
+
 export function setAuthToken(token: string | null): void {
   authToken = token;
   if (token) {
@@ -33,10 +42,13 @@ async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   if (authToken && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${authToken}`);
   }
-  const res = await fetch(url, { ...init, headers });
+  const res = await fetch(resolveApiUrl(url), { ...init, headers });
   const ct = res.headers.get('content-type') ?? '';
   if (!res.ok) {
-    let msg = `Request failed (${res.status})`;
+    let msg =
+      res.status === 404 && !ct.includes('application/json')
+        ? `Request failed (404): API unreachable at ${url}. Set VITE_API_BASE_URL or start backend service.`
+        : `Request failed (${res.status})`;
     if (ct.includes('application/json')) {
       const errData = (await res.json()) as { error?: string };
       msg = errData.error ?? msg;

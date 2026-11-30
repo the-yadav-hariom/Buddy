@@ -12,9 +12,10 @@ const require = createRequire(import.meta.url);
 const ts = require('typescript');
 
 const CLIENT_SRC = path.join(__dirname, 'src');
-const PORT = Number(process.env.CLIENT_PORT || 5173);
-const API_HOST = '127.0.0.1';
-const API_PORT = 4000;
+const PORT = Number(process.env.CLIENT_PORT || process.env.PORT || 5173);
+const targetUrl = process.env.VITE_API_TARGET ? new URL(process.env.VITE_API_TARGET) : null;
+const API_HOST = targetUrl?.hostname || '127.0.0.1';
+const API_PORT = Number(targetUrl?.port || 4000);
 
 /**
  * Collects CommonJS dependencies from client/node_modules using TypeScript AST
@@ -400,7 +401,7 @@ async function start() {
   let serviceProc = null;
   let apiPort = API_PORT;
   const healthyOnDefault = await isApiHealthy(API_PORT, API_HOST);
-  if (!healthyOnDefault) {
+  if (!targetUrl && !healthyOnDefault) {
     apiPort = await findAvailablePort(API_PORT);
     if (apiPort !== API_PORT) {
       console.log(`Port ${API_PORT} is busy; starting backend service on 127.0.0.1:${apiPort}`);

@@ -1,0 +1,16 @@
+{
+  "name": "buddy-biometric-monorepo",
+  "version": "2.4.3",
+  "private": true,
+  "description": "BUDDY Enterprise Real-Time Face Recognition, Candidate Registration & 4-Step Offer Platform",
+  "scripts": {
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "node service/src/index.ts",
+    "dev": "npm --prefix client run dev",
+    "seed": "node service/src/db/seed.ts",
+    "test": "node --test service/tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
+import { resolveApiUrl } from '../api/client';
 import type { OverlayDetection, StatsTodayDto } from '../types/api';
 
 export interface LiveEventItem {
@@ -19,8 +20,14 @@ export function useRealtimeStream(onStatsUpdate?: (stats: StatsTodayDto) => void
   const [events, setEvents] = useState<LiveEventItem[]>([]);
 
   useEffect(() => {
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws`;
+    const resolvedHttp = resolveApiUrl('/ws');
+    let wsUrl: string;
+    if (/^https?:\/\//i.test(resolvedHttp)) {
+      wsUrl = resolvedHttp.replace(/^http/i, 'ws');
+    } else {
+      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+      wsUrl = `${proto}//${window.location.host}/ws`;
+    }
     let closedByUser = false;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
