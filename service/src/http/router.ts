@@ -216,17 +216,28 @@ export function createRequestHandler(ctx: RouterContext) {
 
       if (method !== 'GET' && method !== 'DELETE') {
         const ct = String(req.headers['content-type'] ?? '');
-        const raw = await readRawBody(req);
-        if (ct.includes('multipart/form-data')) {
-          const parsed = parseMultipartBuffer(raw, ct);
-          multipartFields = parsed.fields;
-          multipartFiles = parsed.files;
-          jsonBody = { ...parsed.fields };
-        } else if (raw.length > 0) {
-          try {
-            jsonBody = JSON.parse(raw.toString('utf8')) as Record<string, unknown>;
-          } catch {
-            throw new HttpError(400, 'Invalid JSON body');
+        const preParsed = (req as unknown as { body?: unknown }).body;
+        if (req.readableEnded && preParsed !== undefined) {
+          if (Buffer.isBuffer(preParsed)) {
+            jsonBody = JSON.parse(preParsed.toString('utf8')) as Record<string, unknown>;
+          } else if (typeof preParsed === 'string' && preParsed.length > 0) {
+            jsonBody = JSON.parse(preParsed) as Record<string, unknown>;
+          } else if (typeof preParsed === 'object' && preParsed !== null) {
+            jsonBody = preParsed as Record<string, unknown>;
+          }
+        } else {
+          const raw = await readRawBody(req);
+          if (ct.includes('multipart/form-data')) {
+            const parsed = parseMultipartBuffer(raw, ct);
+            multipartFields = parsed.fields;
+            multipartFiles = parsed.files;
+            jsonBody = { ...parsed.fields };
+          } else if (raw.length > 0) {
+            try {
+              jsonBody = JSON.parse(raw.toString('utf8')) as Record<string, unknown>;
+            } catch {
+              throw new HttpError(400, 'Invalid JSON body');
+            }
           }
         }
       }

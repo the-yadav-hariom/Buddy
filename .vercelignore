@@ -1,0 +1,12 @@
+# Exclude heavy Python InsightFace/OpenCV service (only for Docker Compose, not Vercel Serverless 500MB limit)
+face-service/
+stitch_zaika_smart_restaurant_system v/
+data/
+service/data/
+service/uploads/
+uploads/
+client/node_modules/
+service/node_modules/
+*.db
+*.db-shm
+*.db-wal

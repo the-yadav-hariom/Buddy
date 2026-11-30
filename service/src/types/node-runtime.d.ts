@@ -154,6 +154,8 @@ declare module 'node:http' {
   export interface IncomingMessage {
     method?: string;
     url?: string;
+    readableEnded?: boolean;
+    body?: unknown;
     headers: {
       origin?: string;
       authorization?: string;
