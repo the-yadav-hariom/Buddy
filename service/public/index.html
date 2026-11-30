@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BUDDY V2.4-PROD — Biometric & HR Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#004ac6',
+              'primary-container': '#2563eb',
+              'on-primary': '#ffffff',
+              secondary: '#006c49',
+              'secondary-container': '#6cf8bb',
+              'on-secondary-container': '#00714d',
+              tertiary: '#784b00',
+              'tertiary-fixed': '#ffddb8',
+              error: '#ba1a1a',
+              'error-container': '#ffdad6',
+              'on-error-container': '#93000a',
+              background: '#faf8ff',
+              surface: '#faf8ff',
+              'surface-container-lowest': '#ffffff',
+              'surface-container-low': '#f2f3ff',
+              'surface-container': '#eaedff',
+              'surface-container-high': '#e2e7ff',
+              'on-surface': '#131b2e',
+              'on-surface-variant': '#434655',
+              outline: '#737686',
+              'outline-variant': '#c3c6d7',
+              'inverse-surface': '#283044',
+            },
+            fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-background text-on-surface font-sans antialiased">
+    <div id="app"></div>
+    <script>
+      const state = {
+        token: localStorage.getItem('buddy_jwt_token') || '',
+        user: null,
+        tab: 'live',
+        bottomTab: 'attendance',
+        streaming: false,
+        stream: null,
+        timer: null,
+        selectedCam: 'CAM-01',
+        overlays: [],
+        events: [],
+        stats: {},
+        cameras: [],
+        attendance: [],
+        unknowns: [],
+        candidates: [],
+        employees: [],
+        audits: [],
+        wsConnected: false,
+      };
+
+      async function api(url, opts = {}) {
+        const headers = new Headers(opts.headers || {});
+        if (state.token && !headers.has('Authorization')) headers.set('Authorization', 'Bearer ' + state.token);
+        const res = await fetch(url, { ...opts, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Request failed (' + res.status + ')');
+        return data;
+      }
+
+      function toast(title, desc, isError = false) {
+        const el = document.createElement('div');
+        el.className = 'fixed top-20 right-6 z-50 px-4 py-3 rounded-lg bg-white shadow-xl border border-outline-variant flex items-center gap-3';
+        el.innerHTML = `<span class="material-symbols-outlined ${isError ? 'text-error' : 'text-secondary'}">${isError ? 'error' : 'mark_chat_read'}</span><div><div class="font-semibold text-sm">${title}</div><div class="text-xs text-on-surface-variant">${desc}</div></div>`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+
+      async function refreshData() {
+        if (!state.token) return;
+        const [stats, cams, att, unks, cands, emps, audits] = await Promise.all([
+          api('/api/stats/today'),
+          api('/api/cameras'),
+          api('/api/attendance'),
+          api('/api/unknown-detections'),
+          api('/api/candidates?limit=20'),
+          api('/api/employees'),
+          api('/api/audit-logs'),
+        ]);
+        state.stats = stats;
+        state.cameras = cams.items || [];
+        state.attendance = att.items || [];
+        state.unknowns = unks.items || [];
+        state.candidates = cands.items || [];
+        state.employees = emps.items || [];
+        state.audits = audits.items || [];
+        render();
+      }
+
+      function connectWs() {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const ws = new WebSocket(proto + '//' + location.host + '/ws');
+        ws.onopen = () => { state.wsConnected = true; render(); };
+        ws.onclose = () => { state.wsConnected = false; render(); setTimeout(connectWs, 3000); };
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.event === 'overlay') {
+              state.overlays = msg.data.overlays || [];
+              drawCanvas();
+            } else if (msg.event === 'stats:update') {
+              state.stats = msg.data;
+              render();
+            } else if (msg.event && msg.event.startsWith('detection:')) {
+              state.events.unshift({ type: msg.event, time: new Date().toLocaleTimeString(), data: msg.data });
+              state.events = state.events.slice(0, 15);
+              refreshData();
+            }
+          } catch {}
+        };
+        window._buddyWs = ws;
+      }
+
+      function drawCanvas() {
+        const c = document.getElementById('overlayCanvas');
+        if (!c) return;
+        const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (const ov of state.overlays) {
+          const x = ov.bbox.x * c.width, y = ov.bbox.y * c.height, w = ov.bbox.width * c.width, h = ov.bbox.height * c.height;
+          const col = ov.category === 'employee' ? '#10B981' : ov.category === 'unknown' ? '#BA1A1A' : '#F59E0B';
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x, y, w, h);
+          ctx.fillStyle = col;
+          const label = `${ov.label} (${Math.round(ov.confidence * 100)}%)`;
+          ctx.fillRect(x, Math.max(0, y - 22), ctx.measureText(label).width + 16, 20);
+          ctx.fillStyle = '#fff';
+          ctx.font = '600 12px Plus Jakarta Sans';
+          ctx.fillText(label, x + 6, Math.max(14, y - 8));
+        }
+      }
+
+      window.doLogin = async (e) => {
+        e.preventDefault();
+        try {
+          const email = document.getElementById('loginEmail').value;
+          const password = document.getElementById('loginPass').value;
+          const res = await api('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+          state.token = res.token;
+          state.user = res.user;
+          localStorage.setItem('buddy_jwt_token', res.token);
+          connectWs();
+          await refreshData();
+        } catch (err) {
+          toast('Login Failed', err.message, true);
+        }
+      };
+
+      window.toggleCam = async () => {
+        if (state.streaming) {
+          if (state.stream) state.stream.getTracks().forEach((t) => t.stop());
+          clearInterval(state.timer);
+          state.streaming = false;
+          render();
+          return;
+        }
+        try {
+          state.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 360 } });
+          state.streaming = true;
+          render();
+          const v = document.getElementById('camVideo');
+          if (v) v.srcObject = state.stream;
+          const cap = document.createElement('canvas');
+          state.timer = setInterval(async () => {
+            const vid = document.getElementById('camVideo');
+            if (!vid || vid.readyState < 2) return;
+            cap.width = 480; cap.height = 270;
+            cap.getContext('2d').drawImage(vid, 0, 0, 480, 270);
+            const b64 = cap.toDataURL('image/jpeg', 0.75);
+            if (window._buddyWs && window._buddyWs.readyState === 1) {
+              window._buddyWs.send(JSON.stringify({ event: 'frame', cameraId: state.selectedCam, imageBase64: b64 }));
+            } else {
+              const r = await api('/api/recognition/frame', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cameraId: state.selectedCam, imageBase64: b64 }) });
+              state.overlays = r.overlays || [];
+              drawCanvas();
+            }
+          }, 300);
+        } catch {
+          toast('Webcam Unavailable', 'Use Test Image Probe button instead.', true);
+        }
+      };
+
+      window.fetchIpCam = async () => {
+        const url = document.getElementById('ipCamUrl')?.value?.trim();
+        if (!url) return toast('Enter Camera URL', 'Example: http://192.168.1.50:8080/shot.jpg', true);
+        try {
+          const res = await api('/api/cameras/fetch-snapshot', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cameraId: state.selectedCam, snapshotUrl: url }),
+          });
+          state.lastFetchedFrame = res.imageBase64;
+          state.overlays = res.overlays || [];
+          render();
+          toast('IP Camera Fetched', `${state.overlays.length} face(s) in ${res.latencyMs}ms`);
+          refreshData();
+        } catch (err) {
+          toast('Camera Fetch Failed', err.message, true);
+        }
+      };
+
+      window.probeFile = (input) => {
+        const f = input.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const res = await api('/api/recognition/frame', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cameraId: state.selectedCam, imageBase64: r.result }) });
+            state.overlays = res.overlays || [];
+            drawCanvas();
+            toast('Frame Processed', `${state.overlays.length} face(s) in ${res.latencyMs}ms`);
+            refreshData();
+          } catch (err) {
+            toast('Error', err.message, true);
+          }
+        };
+        r.readAsDataURL(f);
+      };
+
+      window.notifyCand = async (id, template) => {
+        try {
+          await api(`/api/candidates/${id}/notify`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ template, channel: 'whatsapp' }) });
+          toast('WhatsApp Sent', `Template '${template}' dispatched`);
+          refreshData();
+        } catch (err) {
+          toast('Notify Error', err.message, true);
+        }
+      };
+
+      window.parseCandResume = (input) => {
+        const f = input.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          state.candResume = { fileBase64: r.result, filename: f.name, mimeType: f.type || 'application/octet-stream' };
+          try {
+            const parsed = await api('/api/candidates/parse-resume', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state.candResume) });
+            if (parsed.detected.full_name && !document.getElementById('candName').value) document.getElementById('candName').value = parsed.detected.full_name;
+            if (parsed.detected.email && !document.getElementById('candEmail').value) document.getElementById('candEmail').value = parsed.detected.email;
+            if (parsed.detected.phone && !document.getElementById('candPhone').value) document.getElementById('candPhone').value = parsed.detected.phone;
+            if (parsed.detected.position_applied) document.getElementById('candPos').value = parsed.detected.position_applied;
+            if (parsed.caughtPhotoBase64) {
+              state.candPhotoBase64 = parsed.caughtPhotoBase64;
+              const prev = document.getElementById('candPhotoPrev');
+              if (prev) { prev.src = parsed.caughtPhotoBase64; prev.classList.remove('hidden'); }
+              toast('Resume Pic Caught!', `Extracted portrait + ${parsed.detected.skills.length} skills`);
+            } else {
+              toast('Resume Parsed', `Detected ${parsed.detected.skills.length} skills`);
+            }
+          } catch (err) { toast('Parse Error', err.message, true); }
+        };
+        r.readAsDataURL(f);
+      };
+
+      window.registerCand = async (e) => {
+        e.preventDefault();
+        try {
+          const created = await api('/api/candidates', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              full_name: document.getElementById('candName').value,
+              email: document.getElementById('candEmail').value,
+              phone: document.getElementById('candPhone').value,
+              position_applied: document.getElementById('candPos').value,
+              interview_room: document.getElementById('candRoom').value,
+              interview_time: new Date().toISOString(),
+              resumeBase64: state.candResume?.fileBase64,
+              resumeFilename: state.candResume?.filename,
+              resumeMimeType: state.candResume?.mimeType,
+              photoBase64: state.candPhotoBase64 || undefined,
+            }),
+          });
+          state.candResume = null;
+          state.candPhotoBase64 = '';
+          toast('Candidate Registered', created.has_embedding ? 'Resume Pic & 512-d vector saved!' : 'Registered');
+          await refreshData();
+          if (created.has_embedding) { state.compareCand = created; state.compareRes = null; render(); }
+        } catch (err) { toast('Register Error', err.message, true); }
+      };
+
+      window.openCompare = (id) => {
+        state.compareCand = state.candidates.find((c) => c.id === id) || null;
+        state.compareRes = null;
+        render();
+      };
+
+      window.runCompareFile = (input) => {
+        const f = input.files?.[0];
+        if (!f || !state.compareCand) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const res = await api(`/api/candidates/${state.compareCand.id}/compare-live`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ imageBase64: r.result }) });
+            state.compareRes = res;
+            state.compareCand = res.candidate;
+            toast(res.verified ? 'Verified & Checked In' : 'Mismatch / Uncertain', `Confidence: ${Math.round(res.matchConfidence * 100)}%`, !res.verified);
+            refreshData();
+          } catch (err) { toast('Compare Error', err.message, true); }
+        };
+        r.readAsDataURL(f);
+      };
+
+      window.runCompareCam = async () => {
+        if (!state.compareCand) return;
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 480, height: 360 } });
+          const vid = document.getElementById('cmpVideo');
+          vid.srcObject = stream;
+          vid.classList.remove('hidden');
+          window._cmpStream = stream;
+        } catch { toast('Webcam Unavailable', 'Upload a live snapshot file instead', true); }
+      };
+
+      window.captureCompareNow = async () => {
+        const vid = document.getElementById('cmpVideo');
+        if (!vid || !state.compareCand) return;
+        const c = document.createElement('canvas'); c.width = 480; c.height = 360;
+        c.getContext('2d').drawImage(vid, 0, 0, 480, 360);
+        const b64 = c.toDataURL('image/jpeg', 0.85);
+        if (window._cmpStream) { window._cmpStream.getTracks().forEach((t) => t.stop()); window._cmpStream = null; }
+        try {
+          const res = await api(`/api/candidates/${state.compareCand.id}/compare-live`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ imageBase64: b64 }) });
+          state.compareRes = res; state.compareCand = res.candidate;
+          toast(res.verified ? 'Verified & Checked In' : 'Mismatch', `Confidence: ${Math.round(res.matchConfidence * 100)}%`, !res.verified);
+          refreshData();
+        } catch (err) { toast('Compare Error', err.message, true); }
+      };
+
+      window.enrollEmp = async () => {
+        const id = document.getElementById('enrollEmpId').value;
+        const file = document.getElementById('enrollPhoto').files?.[0];
+        if (!id || !file) return toast('Select Employee & Photo', 'Both are required', true);
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            await api(`/api/employees/${id}/enroll`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ imageBase64: r.result }) });
+            toast('Enrolled 512-d Vector', 'Embedding stored and cache refreshed');
+            refreshData();
+          } catch (err) {
+            toast('Enroll Error', err.message, true);
+          }
+        };
+        r.readAsDataURL(file);
+      };
+
+      function render() {
+        const root = document.getElementById('app');
+        if (!state.token || !state.user) {
+          root.innerHTML = `
+            <div class="min-h-screen flex items-center justify-center p-4">
+              <form onsubmit="doLogin(event)" class="max-w-md w-full bg-white p-8 rounded-xl shadow-lg border border-outline-variant space-y-4">
+                <div class="flex items-center gap-2"><span class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold">BUDDY</span><span class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-xs font-bold">V2.4-PROD</span></div>
+                <h1 class="text-xl font-bold">Biometric Operations Sign-In</h1>
+                <input id="loginEmail" value="admin@buddy.ai" class="w-full h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant" />
+                <input id="loginPass" type="password" value="Admin@123" class="w-full h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant" />
+                <button type="submit" class="w-full h-10 rounded-lg bg-primary text-white font-semibold">Sign In</button>
+              </form>
+            </div>`;
+          return;
+        }
+
+        const header = `
+          <header class="fixed top-0 left-0 right-0 h-16 bg-white/95 backdrop-blur border-b border-outline-variant/40 z-40 px-6 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <span class="px-3 py-1.5 rounded-lg bg-primary text-white font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">fingerprint</span>BUDDY</span>
+              <span class="px-2 py-0.5 rounded bg-surface-container-high text-primary text-xs font-semibold">V2.4-PROD</span>
+              <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">${state.wsConnected ? 'WS: ACTIVE' : 'API READY'}</span>
+            </div>
+            <div class="flex items-center gap-3 text-sm">
+              <span>${state.user.fullName} (${state.user.role})</span>
+              <button onclick="localStorage.removeItem('buddy_jwt_token');location.reload()" class="px-3 py-1 rounded bg-surface-container text-xs font-semibold">Sign Out</button>
+            </div>
+          </header>`;
+
+        const sidebar = `
+          <aside class="fixed left-0 top-16 bottom-0 w-60 bg-white border-r border-outline-variant/30 p-3 flex flex-col gap-1">
+            ${[
+              ['live', 'Live Stream & Overlay', 'videocam'],
+              ['hr', 'HR & Employees', 'badge'],
+              ['schema', 'Audit & Schema', 'dataset'],
+            ].map(([id, label, icon]) => `<button onclick="state.tab='${id}';render()" class="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-left ${state.tab === id ? 'bg-primary-container text-white' : 'text-on-surface-variant hover:bg-surface-container'}"><span class="material-symbols-outlined text-[18px]">${icon}</span>${label}</button>`).join('')}
+          </aside>`;
+
+        let body = '';
+        if (state.tab === 'live') {
+          body = `
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+              <div class="bg-white p-4 rounded-lg shadow-sm"><div class="text-xs text-outline uppercase">Cameras</div><div class="text-2xl font-bold">${state.stats.activeCameras || 3}</div></div>
+              <div class="bg-white p-4 rounded-lg shadow-sm"><div class="text-xs text-outline uppercase">Employees Present</div><div class="text-2xl font-bold">${state.stats.employeesPresentToday || 0} / ${state.stats.employeesTotal || 0}</div></div>
+              <div class="bg-white p-4 rounded-lg shadow-sm"><div class="text-xs text-outline uppercase">Candidates Waiting</div><div class="text-2xl font-bold text-tertiary">${(state.stats.candidatesWaiting || 0) + (state.stats.candidatesNotified || 0)}</div></div>
+              <div class="bg-white p-4 rounded-lg shadow-sm"><div class="text-xs text-outline uppercase">Unknowns New</div><div class="text-2xl font-bold text-error">${state.stats.unknownDetectionsToday || 0}</div></div>
+              <div class="bg-white p-4 rounded-lg shadow-sm"><div class="text-xs text-outline uppercase">Metrics</div><a href="/metrics" target="_blank" class="text-primary font-bold underline text-sm">/metrics ↗</a></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-8 bg-white rounded-xl p-4 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-surface-container-low p-2 rounded-lg">
+                  <select onchange="state.selectedCam=this.value" class="bg-white px-3 py-1 rounded text-sm font-semibold">${state.cameras.map((c) => `<option value="${c.id}" ${c.id === state.selectedCam ? 'selected' : ''}>${c.id}: ${c.name}</option>`).join('')}</select>
+                  <div class="flex flex-wrap gap-2 items-center">
+                    <input id="ipCamUrl" placeholder="http://192.168.1.50:8080/shot.jpg" class="h-8 px-2.5 rounded bg-white border border-outline-variant text-xs w-56" />
+                    <button onclick="fetchIpCam()" class="px-3 py-1.5 rounded bg-secondary text-white text-xs font-semibold">Fetch IP Cam</button>
+                    <label class="px-3 py-1.5 rounded bg-surface-container text-xs font-semibold cursor-pointer">Test Image Frame<input type="file" accept="image/*" class="hidden" onchange="probeFile(this)" /></label>
+                    <button onclick="toggleCam()" class="px-3 py-1.5 rounded bg-primary text-white text-xs font-semibold">${state.streaming ? 'Stop Webcam' : 'Start Webcam'}</button>
+                  </div>
+                </div>
+                <div class="relative aspect-video bg-inverse-surface rounded-lg overflow-hidden">
+                  ${state.streaming ? '<video id="camVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>' : state.lastFetchedFrame ? `<img src="${state.lastFetchedFrame}" class="w-full h-full object-cover" />` : '<div class="w-full h-full flex items-center justify-center text-white/70 text-sm">Click Start Webcam, Fetch IP Cam, or Test Image Frame</div>'}
+                  <canvas id="overlayCanvas" width="960" height="540" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                </div>
+              </div>
+              <div class="lg:col-span-4 bg-white rounded-xl p-4 shadow-sm space-y-3">
+                <h2 class="font-bold">Live Event Stream</h2>
+                <div class="space-y-2 max-h-80 overflow-y-auto">
+                  ${state.events.length === 0 ? '<div class="text-xs text-outline">Waiting for detections...</div>' : state.events.map((e) => `<div class="p-2 rounded bg-surface-container-low text-xs"><div class="font-bold text-primary">${e.type} • ${e.time}</div><div>${JSON.stringify(e.data)}</div></div>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="mt-6 bg-white rounded-xl p-5 shadow-sm">
+              <h3 class="font-bold mb-3">Attendance Logs (${state.attendance.length}) &amp; Unknown Clusters (${state.unknowns.length})</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="space-y-2">${state.attendance.map((a) => `<div class="p-2.5 rounded bg-surface-container-low flex justify-between"><span><strong>${a.employee_name}</strong> (${a.employee_code})</span><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-semibold">${a.status}</span></div>`).join('')}</div>
+                <div class="space-y-2">${state.unknowns.map((u) => `<div class="p-2.5 rounded bg-surface-container-low flex justify-between"><span><strong class="text-error">${u.cluster_code}</strong> • Seen ${u.seen_count}x</span><span>${u.review_status}</span></div>`).join('')}</div>
+              </div>
+            </div>`;
+        } else if (state.tab === 'hr') {
+          body = `
+            <div class="bg-white rounded-xl p-5 shadow-sm mb-6">
+              <h2 class="text-lg font-bold mb-3">Register Candidate &amp; Catch Resume Pic</h2>
+              <form onsubmit="registerCand(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
+                <label class="md:col-span-3 p-3 rounded-lg bg-surface-container-low border border-dashed border-primary/40 cursor-pointer flex items-center justify-between">
+                  <span><strong>Upload Resume (PDF / DOCX / TXT / Image)</strong> — auto-catches face pic &amp; details</span>
+                  <input type="file" accept=".pdf,.doc,.docx,.txt,image/*" onchange="parseCandResume(this)" class="text-xs" />
+                </label>
+                <input id="candName" required placeholder="Full Name" class="h-9 px-3 rounded bg-surface-container-low" />
+                <input id="candEmail" required type="email" placeholder="Email" class="h-9 px-3 rounded bg-surface-container-low" />
+                <input id="candPhone" required placeholder="WhatsApp Phone (+971...)" class="h-9 px-3 rounded bg-surface-container-low" />
+                <input id="candPos" required value="Senior ML Engineer" placeholder="Position" class="h-9 px-3 rounded bg-surface-container-low" />
+                <input id="candRoom" required value="Panel A // Room 302" placeholder="Room" class="h-9 px-3 rounded bg-surface-container-low" />
+                <div class="flex items-center gap-2"><img id="candPhotoPrev" class="w-9 h-9 rounded object-cover hidden" /><input type="file" accept="image/*" onchange="const f=this.files?.[0];if(f){const r=new FileReader();r.onload=()=>{state.candPhotoBase64=r.result;document.getElementById('candPhotoPrev').src=r.result;document.getElementById('candPhotoPrev').classList.remove('hidden')};r.readAsDataURL(f)}" class="text-xs" /></div>
+                <button type="submit" class="md:col-span-3 h-9 rounded-lg bg-primary text-white font-semibold">Register Candidate &amp; Open Compare Live Pic</button>
+              </form>
+            </div>
+            ${state.compareCand ? `
+              <div class="bg-white rounded-xl p-5 shadow-md border-2 border-primary mb-6">
+                <div class="flex justify-between items-center mb-3">
+                  <h3 class="font-bold text-primary">Compare Live Pic — ${state.compareCand.full_name} (${state.compareCand.candidate_code})</h3>
+                  <button onclick="state.compareCand=null;render()" class="text-xs px-2 py-1 rounded bg-surface-container">Close</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="p-3 rounded bg-surface-container-low text-center">
+                    <div class="text-xs font-bold mb-2">Resume / Reference Pic</div>
+                    ${state.compareCand.profile_photo_url ? `<img src="${state.compareCand.profile_photo_url}" class="h-44 mx-auto rounded object-cover" />` : '<div class="h-44 flex items-center justify-center text-xs text-outline">No Reference Photo</div>'}
+                  </div>
+                  <div class="p-3 rounded bg-surface-container-low text-center space-y-2">
+                    <div class="text-xs font-bold">Live Camera Pic</div>
+                    <video id="cmpVideo" autoplay playsinline muted class="h-44 mx-auto rounded object-cover hidden"></video>
+                    ${state.compareRes?.liveSnapshotUrl ? `<img src="${state.compareRes.liveSnapshotUrl}" class="h-44 mx-auto rounded object-cover" />` : ''}
+                    <div class="flex flex-wrap gap-2 justify-center">
+                      <button onclick="runCompareCam()" class="px-3 py-1 rounded bg-primary text-white text-xs">Start Webcam</button>
+                      <button onclick="captureCompareNow()" class="px-3 py-1 rounded bg-secondary text-white text-xs">Capture &amp; Compare</button>
+                      <label class="px-3 py-1 rounded bg-surface-container text-xs cursor-pointer">Upload Live Pic<input type="file" accept="image/*" class="hidden" onchange="runCompareFile(this)" /></label>
+                    </div>
+                  </div>
+                </div>
+                ${state.compareRes ? `<div class="mt-3 p-3 rounded font-semibold text-sm ${state.compareRes.verified ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container'}">${state.compareRes.verified ? '✓ MATCH VERIFIED — Checked In' : '✕ MISMATCH / UNCERTAIN'} • Confidence: ${Math.round(state.compareRes.matchConfidence * 100)}% • Cosine Dist: ${state.compareRes.cosineDistance}</div>` : ''}
+              </div>` : ''}
+            <div class="bg-white rounded-xl p-5 shadow-sm mb-6">
+              <h2 class="text-lg font-bold mb-3">Candidate Interview Pipeline</h2>
+              <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+                <thead><tr class="bg-surface-container-low text-xs uppercase text-outline"><th class="p-2">Candidate</th><th class="p-2">Room</th><th class="p-2">Status</th><th class="p-2">Token</th><th class="p-2 text-right">Actions</th></tr></thead>
+                <tbody class="divide-y divide-surface-container">${state.candidates.map((c) => `<tr><td class="p-2 flex items-center gap-2">${c.profile_photo_url ? `<img src="${c.profile_photo_url}" class="w-8 h-8 rounded-full object-cover"/>` : ''}<div><strong>${c.full_name}</strong><div class="text-xs text-outline">${c.position_applied}</div></div></td><td class="p-2 text-xs">${c.interview_room}</td><td class="p-2"><span class="px-2 py-0.5 rounded-full bg-surface-container text-xs font-semibold">${c.check_in_status}</span></td><td class="p-2 font-mono text-xs">${c.access_token_code || '-'}</td><td class="p-2 text-right space-x-1"><button onclick="openCompare('${c.id}')" class="px-2.5 py-1 rounded bg-secondary text-white text-xs">Compare Live</button><button onclick="notifyCand('${c.id}','come_in')" class="px-2.5 py-1 rounded bg-primary text-white text-xs">Come In</button><button onclick="notifyCand('${c.id}','please_wait')" class="px-2.5 py-1 rounded bg-surface-container text-xs">Wait</button></td></tr>`).join('')}</tbody>
+              </table></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-xl p-5 shadow-sm"><h3 class="font-bold mb-3">Enrolled Employees (${state.employees.length})</h3><div class="space-y-2 text-sm">${state.employees.map((e) => `<div class="p-2.5 rounded bg-surface-container-low flex justify-between"><span><strong>${e.full_name}</strong> (${e.employee_code})</span><span class="text-secondary text-xs font-semibold">${e.has_embedding ? '512-d Synced' : 'Pending'}</span></div>`).join('')}</div></div>
+              <div class="bg-white rounded-xl p-5 shadow-sm space-y-3"><h3 class="font-bold">Enroll Face Vector</h3><select id="enrollEmpId" class="w-full h-9 px-3 rounded bg-surface-container-low text-sm">${state.employees.map((e) => `<option value="${e.id}">${e.employee_code} — ${e.full_name}</option>`).join('')}</select><input id="enrollPhoto" type="file" accept="image/*" class="w-full text-sm" /><button onclick="enrollEmp()" class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold">Generate 512-d Embedding</button></div>
+            </div>`;
+        } else {
+          body = `<div class="bg-white rounded-xl p-5 shadow-sm"><h2 class="font-bold mb-3">Audit Log &amp; OpenAPI</h2><p class="text-sm mb-3"><a href="/api/docs" target="_blank" class="text-primary underline">Open Swagger UI (/api/docs) ↗</a></p><div class="space-y-2 text-xs font-mono">${state.audits.map((a) => `<div class="p-2 rounded bg-surface-container-low">${a.action} • ${a.resource_type}/${a.resource_id} • ${a.created_at}</div>`).join('')}</div></div>`;
+        }
+
+        root.innerHTML = `${header}${sidebar}<main class="pl-60 pt-16 p-6">${body}</main>`;
+        drawCanvas();
+      }
+
+      if (state.token) {
+        api('/api/auth/me').then((r) => { state.user = r.user; connectWs(); refreshData(); }).catch(() => { state.token = ''; localStorage.removeItem('buddy_jwt_token'); render(); });
+      } else {
+        render();
+      }
+    </script>
+  </body>
+</html>

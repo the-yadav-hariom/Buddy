@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-on-primary: #ffffff;
+  --color-surface-container-high: #e2e7ff;
+  --color-secondary: #006c49;
+  --color-on-error: #ffffff;
+  --color-background: #faf8ff;
+  --color-on-primary-container: #eeefff;
+  --color-on-surface-variant: #434655;
+  --color-surface-tint: #0053db;
+  --color-surface-dim: #d2d9f4;
+  --color-tertiary-fixed: #ffddb8;
+  --color-on-surface: #131b2e;
+  --color-on-tertiary-fixed: #2a1700;
+  --color-tertiary-fixed-dim: #ffb95f;
+  --color-secondary-fixed-dim: #4edea3;
+  --color-on-secondary-container: #00714d;
+  --color-primary-fixed: #dbe1ff;
+  --color-primary-container: #2563eb;
+  --color-on-secondary-fixed: #002113;
+  --color-inverse-on-surface: #eef0ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container: #eaedff;
+  --color-outline: #737686;
+  --color-surface-container-low: #f2f3ff;
+  --color-on-secondary-fixed-variant: #005236;
+  --color-secondary-fixed: #6ffbbe;
+  --color-outline-variant: #c3c6d7;
+  --color-surface-variant: #dae2fd;
+  --color-on-error-container: #93000a;
+  --color-secondary-container: #6cf8bb;
+  --color-surface: #faf8ff;
+  --color-on-tertiary-fixed-variant: #653e00;
+  --color-surface-container-highest: #dae2fd;
+  --color-on-secondary: #ffffff;
+  --color-on-tertiary-container: #ffeedd;
+  --color-error: #ba1a1a;
+  --color-surface-bright: #faf8ff;
+  --color-tertiary: #784b00;
+  --color-error-container: #ffdad6;
+  --color-on-background: #131b2e;
+  --color-primary-fixed-dim: #b4c5ff;
+  --color-inverse-surface: #283044;
+  --color-on-primary-fixed: #00174b;
+  --color-tertiary-container: #996100;
+  --color-on-primary-fixed-variant: #003ea8;
+  --color-on-tertiary: #ffffff;
+  --color-inverse-primary: #b4c5ff;
+  --color-primary: #004ac6;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.dark {
+  --color-background: #0b1120;
+  --color-surface: #0f172a;
+  --color-surface-container-lowest: #111827;
+  --color-surface-container-low: #1e293b;
+  --color-surface-container: #263349;
+  --color-surface-container-high: #334155;
+  --color-surface-container-highest: #3b4b63;
+  --color-on-surface: #f1f5f9;
+  --color-on-background: #f1f5f9;
+  --color-on-surface-variant: #cbd5e1;
+  --color-outline: #94a3b8;
+  --color-outline-variant: #334155;
+}
+
+.text-display-lg { font-size: 40px; line-height: 48px; letter-spacing: -0.02em; font-weight: 700; }
+.text-headline-lg { font-size: 28px; line-height: 36px; letter-spacing: -0.015em; font-weight: 600; }
+.text-headline-md { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; font-weight: 600; }
+.text-headline-sm { font-size: 18px; line-height: 24px; font-weight: 600; }
+.text-title-md { font-size: 16px; line-height: 22px; font-weight: 600; }
+.text-body-md { font-size: 14px; line-height: 20px; font-weight: 400; }
+.text-body-sm { font-size: 12px; line-height: 16px; font-weight: 400; }
+.text-label-lg { font-size: 14px; line-height: 20px; font-weight: 600; }
+.text-label-md { font-size: 12px; line-height: 16px; letter-spacing: 0.02em; font-weight: 600; }
+.text-label-sm { font-size: 11px; line-height: 14px; letter-spacing: 0.03em; font-weight: 600; }

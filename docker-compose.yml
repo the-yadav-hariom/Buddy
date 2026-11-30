@@ -1,0 +1,77 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: buddy-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: buddy
+      POSTGRES_PASSWORD: buddy_secret
+      POSTGRES_DB: buddy_biometrics
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./service/migrations/001_pgvector_init.sql:/docker-entrypoint-initdb.d/001_pgvector_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buddy -d buddy_biometrics"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  face-service:
+    build:
+      context: ./face-service
+    container_name: buddy-face-engine
+    restart: unless-stopped
+    environment:
+      MIN_FACE_SIZE: ${MIN_FACE_SIZE:-48}
+      MIN_QUALITY: ${MIN_QUALITY:-0.65}
+      INSIGHTFACE_MODEL: buffalo_l
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./service
+    container_name: buddy-api-gateway
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      face-service:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DB_DRIVER: postgres
+      DATABASE_URL: postgresql://buddy:buddy_secret@db:5432/buddy_biometrics
+      FACE_PROVIDER: insightface-http
+      FACE_SERVICE_URL: http://face-service:8000
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      JWT_SECRET: ${JWT_SECRET:-change-this-production-jwt-secret}
+      NOTIFIER_PROVIDER: ${NOTIFIER_PROVIDER:-whatsapp}
+    ports:
+      - "4000:4000"
+    volumes:
+      - uploads_data:/app/uploads
+
+  web:
+    build:
+      context: ./client
+    container_name: buddy-web-dashboard
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_TARGET: http://api:4000
+
+volumes:
+  pgdata:
+  uploads_data:

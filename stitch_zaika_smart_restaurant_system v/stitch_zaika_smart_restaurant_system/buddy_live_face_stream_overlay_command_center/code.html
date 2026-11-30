@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","surface-container-high":"#e2e7ff","secondary":"#006c49","on-error":"#ffffff","background":"#faf8ff","on-primary-container":"#eeefff","on-surface-variant":"#434655","surface-tint":"#0053db","surface-dim":"#d2d9f4","tertiary-fixed":"#ffddb8","on-surface":"#131b2e","on-tertiary-fixed":"#2a1700","tertiary-fixed-dim":"#ffb95f","secondary-fixed-dim":"#4edea3","on-secondary-container":"#00714d","primary-fixed":"#dbe1ff","primary-container":"#2563eb","on-secondary-fixed":"#002113","inverse-on-surface":"#eef0ff","surface-container-lowest":"#ffffff","surface-container":"#eaedff","outline":"#737686","surface-container-low":"#f2f3ff","on-secondary-fixed-variant":"#005236","secondary-fixed":"#6ffbbe","outline-variant":"#c3c6d7","surface-variant":"#dae2fd","on-error-container":"#93000a","secondary-container":"#6cf8bb","surface":"#faf8ff","on-tertiary-fixed-variant":"#653e00","surface-container-highest":"#dae2fd","on-secondary":"#ffffff","on-tertiary-container":"#ffeedd","error":"#ba1a1a","surface-bright":"#faf8ff","tertiary":"#784b00","error-container":"#ffdad6","on-background":"#131b2e","primary-fixed-dim":"#b4c5ff","inverse-surface":"#283044","on-primary-fixed":"#00174b","tertiary-container":"#996100","on-primary-fixed-variant":"#003ea8","on-tertiary":"#ffffff","inverse-primary":"#b4c5ff","primary":"#004ac6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-md":"1rem","space-xs":"0.25rem","gutter":"1rem","space-lg":"1.5rem","space-xl":"2rem","margin":"1.5rem"},"fontFamily":{"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50"><div class="h-16 w-full px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="h-9 px-space-sm bg-primary rounded-lg flex items-center gap-space-xs text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">fingerprint</span><span class="font-headline-sm text-headline-sm tracking-tight">BUDDY</span></div><span class="font-label-sm text-label-sm uppercase px-space-xs py-0.5 rounded bg-surface-container-high text-primary">v2.4-PROD</span></div><div class="hidden xl:flex items-center gap-space-sm pl-space-md border-l border-outline-variant"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase">WS: ACTIVE</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">speed</span><span>P95: 14ms</span><span class="text-outline-variant">|</span><span class="text-secondary font-semibold">5 FPS</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-secondary">security</span><span>pgvector: SYNCED</span></div></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs text-on-surface-variant bg-surface-container-low px-space-sm py-1.5 rounded-lg border border-outline-variant"><span class="material-symbols-outlined text-[16px]">terminal</span><span class="font-label-sm text-label-sm">Node: cluster-edge-01a</span></div><button class="flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-xs px-space-sm"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Core Navigation</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 transition-all bg-primary-container text-on-primary font-semibold rounded-lg" data-path="live-face-stream-&amp;-overlay" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span>Live Stream &amp; Overlay</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-1:-db-&amp;-pgvector-schema" href="#"><span class="material-symbols-outlined text-[20px]">dataset</span>pgvector Schema</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-2:-face-engine-&amp;-pipeline" href="#"><span class="material-symbols-outlined text-[20px]">memory</span>Face Engine Pipeline</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-3:-candidate-&amp;-employee-management" href="#"><span class="material-symbols-outlined text-[20px]">badge</span>HR &amp; Employees</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="full-stack-codebase-&amp;-docker" href="#"><span class="material-symbols-outlined text-[20px]">layers</span>Codebase &amp; Docker</a></nav></div><div class="px-space-md"><div class="p-space-sm bg-surface-container-low rounded-lg border border-outline-variant flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">GPU ACCEL</span><span class="font-label-sm text-label-sm text-secondary font-bold">CUDA 12.2</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-secondary h-1.5 rounded-full" style="width: 42%"></div></div><div class="flex justify-between font-label-sm text-label-sm text-outline"><span>VRAM: 6.8 / 16GB</span><span>42%</span></div></div></div></aside><div class="pl-64"><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="p-space-lg flex flex-col gap-space-lg w-full max-w-[1720px] mx-auto">
+<!-- TOP KPI TELEMETRY STRIP -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-space-md w-full">
+<!-- Card 1: Active Streams -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Active Edge Cameras</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">2</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Feeds Live</span>
+</div>
+<div class="mt-space-xs flex flex-col gap-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="truncate">Turnstile 01: <strong class="text-secondary">5 FPS</strong></span>
+<span class="truncate">Interview 02: <strong class="text-secondary">4 FPS</strong></span>
+</div>
+</div>
+<div class="absolute -right-3 -bottom-3 text-surface-container-high opacity-40 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">videocam</span>
+</div>
+</div>
+<!-- Card 2: P95 Latency -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Pipeline Latency</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container">P95</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-secondary">16<span class="font-headline-sm text-headline-sm">ms</span></span>
+<span class="font-label-md text-label-md text-on-surface-variant">InsightFace</span>
+</div>
+<div class="mt-space-xs text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">bolt</span>
+<span>ArcFace 512-d ONNX CUDA</span>
+</div>
+</div>
+<div class="absolute -right-3 -bottom-3 text-surface-container-high opacity-40 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">speed</span>
+</div>
+</div>
+<!-- Card 3: Employees Check-in Rate -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Employees Present</span>
+<span class="font-label-sm text-label-sm font-semibold text-primary">84.5%</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">142</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 168 Total</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 mt-space-xs overflow-hidden">
+<div class="bg-primary h-1.5 rounded-full" style="width: 84.5%"></div>
+</div>
+</div>
+<div class="absolute -right-3 -bottom-3 text-surface-container-high opacity-40 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">badge</span>
+</div>
+</div>
+<!-- Card 4: Candidates in Queue -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Candidate Queue</span>
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-tertiary">4</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Waiting On-Site</span>
+</div>
+<div class="mt-space-xs text-on-surface-variant font-body-sm text-body-sm flex items-center justify-between">
+<span>Interview Suite B</span>
+<span class="text-tertiary font-semibold">T-001 ~ T-004</span>
+</div>
+</div>
+<div class="absolute -right-3 -bottom-3 text-surface-container-high opacity-40 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">schedule</span>
+</div>
+</div>
+<!-- Card 5: Unknown Detected -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Unknowns Today</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error-container text-on-error-container">Action Req.</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-error">3</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Unresolved Clustered</span>
+</div>
+<div class="mt-space-xs text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-error">warning</span>
+<span>Dist &gt; 0.52 pgvector match</span>
+</div>
+</div>
+<div class="absolute -right-3 -bottom-3 text-surface-container-high opacity-40 select-none pointer-events-none">
+<span class="material-symbols-outlined text-[64px]">person_alert</span>
+</div>
+</div>
+</div>
+<!-- MAIN TWO-COLUMN DASHBOARD SECTION -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg w-full">
+<!-- COLUMN LEFT (8 cols): Biometric Live Feed with Canvas Overlays -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<!-- Video Feed Container -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<!-- Stream Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low p-space-sm rounded-lg">
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">videocam</span>
+<select class="bg-transparent text-on-surface font-label-md text-label-md focus:outline-none cursor-pointer" id="camera-selector">
+<option selected="" value="cam-01">CAM-01: Main Lobby Turnstiles (Wide)</option>
+<option value="cam-02">CAM-02: Interview Suite Reception Kiosk</option>
+<option value="cam-03">CAM-03: North Perimeter Loading Bay</option>
+</select>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>REC 5 FPS</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>DROPPED:</span>
+<span class="font-bold text-on-surface">0</span>
+<span class="text-outline-variant">|</span>
+<span>SYNC:</span>
+<span class="text-secondary font-semibold">100%</span>
+<span class="text-outline-variant">|</span>
+<span class="font-mono text-on-surface font-semibold" id="live-clock">10:48:22 UTC</span>
+</div>
+<button class="flex items-center gap-1 bg-primary text-on-primary px-space-sm py-1 rounded font-label-sm text-label-sm shadow hover:bg-primary-container transition-colors" id="stream-toggle-btn">
+<span class="material-symbols-outlined text-[16px]">pause</span>
+<span>Streaming</span>
+</button>
+</div>
+</div>
+<!-- Live Camera Simulated Viewport -->
+<div class="relative w-full aspect-[16/9] bg-inverse-surface rounded-lg overflow-hidden shadow-inner flex items-center justify-center select-none group">
+<!-- Background Simulated Surveillance Camera Shot -->
+<div class="absolute inset-0 bg-cover bg-center opacity-85" data-alt="High-resolution wide-angle view from security turnstiles in a contemporary corporate tech lobby. Natural morning light spills through glass atriums. Employees and visiting professionals in modern attire walk briskly near sleek glass turnstile gates with glowing blue scanner status rings." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaKp8hybz9_MTC63j0_kq9SdEoefwWDZ8A5IeFIm3d01Ek60ke9twSwI6tGAoi1WU3whPt2bHfah_hDJwamg-89ID0rxtiOKsJgq_W5_oe1CWJ8kYKZz82rWehO6HGVHZS7e17_CnsZh1kCCGmqu3HH13vlLHGryLz5YyLzhyFFvpDAt4ZGQUwQo18eYDs-LZ7sLNJuPGdRvVw0zPzOMEzdmB9pEBt73GuHhjo_izj')"></div>
+<!-- Vignette & Surveillance Grid Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-inverse-surface/40 pointer-events-none"></div>
+<!-- Ambient Scanline Laser Animation -->
+<div class="absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-60 animate-[bounce_5s_infinite] pointer-events-none"></div>
+<!-- Cam HUD Meta Overlay -->
+<div class="absolute top-3 left-3 flex flex-col gap-0.5 text-on-primary font-mono text-[11px] bg-inverse-surface/70 px-2 py-1.5 rounded backdrop-blur-sm">
+<span class="tracking-wide">CH: CAM-01_TURNSTILE_01_SOUTH</span>
+<span class="text-secondary-fixed">RESOL: 1920x1080 @ 5.02 FPS | CUDA_ARCH: SM_89</span>
+<span class="text-outline-variant">ENCODER: NVENC H.264 WEBRTC</span>
+</div>
+<div class="absolute top-3 right-3 bg-inverse-surface/70 px-2 py-1 rounded backdrop-blur-sm flex items-center gap-1.5 text-on-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-bold tracking-widest text-error">LIVE</span>
+</div>
+<!-- BOUNDING BOX 1: RECOGNIZED EMPLOYEE (Green Solid Tracker) -->
+<div class="absolute left-[16%] top-[24%] w-[21%] h-[48%] flex flex-col justify-between pointer-events-auto">
+<!-- Corner brackets styling using SVG or shadow -->
+<div class="w-full h-full rounded shadow-[0_0_0_2px_rgba(0,108,73,0.95)] flex flex-col justify-between p-1 relative bg-secondary/5 backdrop-blur-[1px]">
+<!-- Top Tag Tagging Employee -->
+<div class="-mt-8 self-start bg-secondary text-on-secondary px-2 py-0.5 rounded shadow flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-sm text-label-sm font-semibold">Sarah Jenkins (EMP-1042)</span>
+</div>
+<!-- Liveness indicator badge -->
+<div class="self-end bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded-full shadow flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Liveness: 0.96 Pass</span>
+</div>
+<!-- Bottom Telemetry HUD Card -->
+<div class="-mb-16 bg-inverse-surface/90 text-inverse-on-surface p-2 rounded shadow-lg backdrop-blur-md flex flex-col gap-0.5 w-[140%] z-20">
+<div class="flex items-center justify-between text-[11px] font-label-sm">
+<span class="text-secondary-fixed font-semibold">AI Engineering</span>
+<span class="bg-secondary/40 text-secondary-fixed px-1 rounded">MATCH: 99.4%</span>
+</div>
+<div class="flex items-center justify-between font-mono text-[10px] text-surface-variant">
+<span>Cosine: 0.18</span>
+<span>Gate A-01 | 08:45 AM</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm mt-0.5 text-on-secondary-fixed">
+<span class="text-secondary-fixed">Status: In Facility</span>
+<span class="text-outline">Anti-bounce: 3h 52m</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BOUNDING BOX 2: WAITING CANDIDATE (Amber Dashed Tracker) -->
+<div class="absolute left-[44%] top-[30%] w-[19%] h-[44%] flex flex-col justify-between pointer-events-auto">
+<div class="w-full h-full rounded shadow-[0_0_0_2px_rgba(153,97,0,0.95)] flex flex-col justify-between p-1 relative bg-tertiary-fixed-dim/10 backdrop-blur-[1px]">
+<!-- Candidate Pill -->
+<div class="-mt-8 self-start bg-tertiary text-on-tertiary px-2 py-0.5 rounded shadow flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">how_to_reg</span>
+<span class="font-label-sm text-label-sm font-semibold">Arjun Mehta (CAND-0914)</span>
+</div>
+<div class="self-end bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-1.5 py-0.5 rounded shadow flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">badge</span>
+<span>Token #T-004</span>
+</div>
+<!-- HUD Details -->
+<div class="-mb-20 bg-inverse-surface/90 text-inverse-on-surface p-2 rounded shadow-lg backdrop-blur-md flex flex-col gap-1 w-[140%] z-20">
+<div class="flex items-center justify-between text-[11px] font-label-sm">
+<span class="text-tertiary-fixed-dim font-semibold">Senior ML Engineer</span>
+<span class="bg-tertiary-container text-on-tertiary-container px-1 rounded">MATCH: 96.8%</span>
+</div>
+<div class="flex items-center justify-between font-mono text-[10px] text-surface-variant">
+<span>Cosine: 0.24</span>
+<span class="text-tertiary-fixed">Waiting in Lobby</span>
+</div>
+<button class="mt-0.5 flex items-center justify-center gap-1 bg-secondary text-on-secondary px-2 py-1 rounded font-label-sm text-label-sm shadow hover:bg-secondary/90 transition-all" onclick="triggerQuickWhatsApp('Arjun Mehta')">
+<span class="material-symbols-outlined text-[14px]">send</span>
+<span>Dispatch WhatsApp Entry</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BOUNDING BOX 3: UNKNOWN INDIVIDUAL (Crimson Alert) -->
+<div class="absolute right-[12%] top-[22%] w-[20%] h-[47%] flex flex-col justify-between pointer-events-auto">
+<div class="w-full h-full rounded shadow-[0_0_0_2px_rgba(186,26,26,0.95)] flex flex-col justify-between p-1 relative bg-error/10 backdrop-blur-[1px]">
+<div class="-mt-8 self-start bg-error text-on-error px-2 py-0.5 rounded shadow flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">person_off</span>
+<span class="font-label-sm text-label-sm font-semibold">UNKNOWN #U-882</span>
+</div>
+<div class="self-end bg-error-container text-on-error-container font-label-sm text-label-sm px-1.5 py-0.5 rounded shadow">
+<span>Dist: 0.54 &gt; 0.40</span>
+</div>
+<!-- Quick actions popout -->
+<div class="-mb-20 bg-inverse-surface/95 text-inverse-on-surface p-2 rounded shadow-lg backdrop-blur-md flex flex-col gap-1 w-[140%] -ml-10 z-20">
+<div class="flex items-center justify-between text-[11px] font-label-sm">
+<span class="text-error font-semibold">Seen 4x today</span>
+<span class="text-outline-variant font-mono text-[10px]">10:42 AM First</span>
+</div>
+<div class="grid grid-cols-2 gap-1 mt-0.5">
+<button class="bg-primary text-on-primary py-1 px-1 rounded text-center font-label-sm text-[10px] hover:bg-primary-container truncate">
+                      Enroll Candidate
+                    </button>
+<button class="bg-surface-container text-on-surface py-1 px-1 rounded text-center font-label-sm text-[10px] hover:bg-surface-container-high truncate">
+                      Ignore Flag
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Left Feed Backpressure Diagnostics -->
+<div class="absolute bottom-3 left-3 bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface px-3 py-1.5 rounded flex items-center gap-3 font-mono text-body-sm text-body-sm shadow">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Buffer: 0 frames</span>
+</div>
+<span class="text-outline-variant">|</span>
+<span class="text-secondary-fixed">Zero queue lock active</span>
+<span class="text-outline-variant">|</span>
+<span class="text-surface-variant">VRAM: 6.8 GB</span>
+</div>
+</div>
+<!-- Feed Controls Footer -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-space-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span>Anti-spoofing Model: MiniFASNetV2 (RGB+IR)</span>
+</span>
+<span class="text-outline-variant">•</span>
+<span>pgvector Cosine Threshold: <strong class="text-on-surface">0.40</strong></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 bg-surface-container text-on-surface rounded font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                Snap Snapshot
+              </button>
+<button class="px-space-sm py-1 bg-surface-container text-on-surface rounded font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                Recalibrate BBox
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN RIGHT (4 cols): Real-Time Socket.IO Telemetry & Audit Stream + WhatsApp Dispatch -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- Socket.IO Real-Time Stream Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">sensors</span>
+<h2 class="font-title-md text-title-md text-on-surface">Live Event Stream</h2>
+</div>
+<div class="flex items-center gap-1 bg-secondary-container px-2 py-0.5 rounded-full text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>WS: SYNCED</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time biometrics socket pipeline emitting detections, threshold breaches, and check-in transactions.</p>
+<!-- Audit Log Scroller -->
+<div class="flex flex-col gap-space-xs overflow-y-auto max-h-[300px] pr-1 mt-space-xs" id="event-feed-list">
+<!-- Event Item 1 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1 transition-all hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  detection:employee
+                </span>
+<span class="font-mono font-body-sm text-body-sm text-outline">10:48:19</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>EMP-1042 Sarah Jenkins</strong> recognized at Turnstile Gate A-01. Cosine: 0.18, 14ms latency.
+              </p>
+<div class="flex items-center justify-between text-outline text-[11px] font-mono">
+<span>Vector ID: #v-94021</span>
+<span>Liveness: 0.96 PASS</span>
+</div>
+</div>
+<!-- Event Item 2 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1 transition-all hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                  detection:candidate
+                </span>
+<span class="font-mono font-body-sm text-body-sm text-outline">10:47:55</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>CAND-0914 Arjun Mehta</strong> detected CAM-02. Auto-status transitioned to <em>WAITING</em>.
+              </p>
+<div class="flex items-center justify-between text-outline text-[11px] font-mono">
+<span>Token: #T-004</span>
+<span>WhatsApp: Delivered</span>
+</div>
+</div>
+<!-- Event Item 3 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1 transition-all hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-error font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                  detection:unknown
+                </span>
+<span class="font-mono font-body-sm text-body-sm text-outline">10:45:10</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+                Face vector created for unmapped subject. Cluster <strong>#U-882</strong> (RetinaFace confidence: 0.94).
+              </p>
+<div class="flex items-center justify-between text-outline text-[11px] font-mono">
+<span>Dist: 0.54</span>
+<span>Auto-queued for HR Review</span>
+</div>
+</div>
+<!-- Event Item 4 -->
+<div class="p-space-sm bg-surface-container-low rounded-lg flex flex-col gap-1 transition-all hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  detection:employee
+                </span>
+<span class="font-mono font-body-sm text-body-sm text-outline">10:41:02</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+<strong>EMP-1088 Marcus Vance</strong> recognized at Gate A-02. Check-in registered.
+              </p>
+<div class="flex items-center justify-between text-outline text-[11px] font-mono">
+<span>Cosine: 0.16</span>
+<span>Anti-bounce: armed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- WhatsApp Candidate Dispatch Quick-Action Panel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">chat</span>
+<h2 class="font-title-md text-title-md text-on-surface">WhatsApp Access Dispatch</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold bg-secondary-container px-2 py-0.5 rounded-full">Twilio API Live</span>
+</div>
+<!-- Active Selected Candidate Profile Card -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close-up professional headshot of Arjun Mehta, a friendly South Asian male engineer in his late 20s with glasses and charcoal business casual shirt, brightly lit in modern corporate office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZK1uPEXj1Owx631YIUOknGD6nZoditDWEk9Hb5vCcjuoTMJicGYsmlDo9U9HCCA4hVZ4j6HCH6aC5o1KsPlK47tjkw-b5xHdE_kvPhRqjUFwWCCn9JxSzD801YCxzwPVAHzaOPghzGu_xtOiHxDj00sVUkaXgBTfPj3BbJXGvqAPFn1_qOtGgNyxPpuiosX7vsayfXPmY14ezgd23waK27yEIQXhy-KdqrFOSs_of"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-title-md text-on-surface truncate">Arjun Mehta</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-tertiary-container text-on-tertiary-container">Token #T-004</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Candidate: Senior ML Engineer</span>
+</div>
+</div>
+<!-- WhatsApp Message Preview -->
+<div class="bg-surface-container-lowest p-space-sm rounded border-l-2 border-secondary text-on-surface font-body-sm text-body-sm flex flex-col gap-1">
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Recipient: +1 (555) 392-8819</span>
+<span class="text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">done_all</span> Delivered 10:46 AM
+                </span>
+</div>
+<p class="text-on-surface italic text-[12px]">
+                "Hello Arjun, you are recognized at Lobby CAM-02. Your interviewer Sarah Jenkins is ready. Please proceed to 3rd Floor Suite B."
+              </p>
+</div>
+<!-- Action Dispatch Triggers -->
+<div class="grid grid-cols-2 gap-space-xs mt-space-xs">
+<button class="bg-secondary text-on-secondary py-2 px-space-xs rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 shadow hover:bg-secondary/90 transition-all" onclick="sendTokenAction('Come In')">
+<span class="material-symbols-outlined text-[16px]">door_open</span>
+<span>Send 'Come In'</span>
+</button>
+<button class="bg-surface-container-highest text-on-surface py-2 px-space-xs rounded-lg font-label-md text-label-md flex items-center justify-center gap-1 hover:bg-surface-container-high transition-all" onclick="sendTokenAction('Please Wait')">
+<span class="material-symbols-outlined text-[16px]">hourglass_empty</span>
+<span>Send 'Please Wait'</span>
+</button>
+</div>
+<div class="hidden text-center text-secondary font-label-sm text-label-sm py-1 bg-secondary-container rounded" id="dispatch-alert-msg"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM OPERATIONAL TABS SECTION -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<!-- Tab Header Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-xs font-title-md text-title-md text-primary font-bold pb-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary transition-all" id="tab-attendance-btn" onclick="switchBottomTab('attendance')">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+<span>Live Attendance Log (142 Active)</span>
+</button>
+<button class="flex items-center gap-space-xs font-title-md text-title-md text-on-surface-variant font-medium pb-2 hover:text-on-surface transition-all" id="tab-unknowns-btn" onclick="switchBottomTab('unknowns')">
+<span class="material-symbols-outlined text-[20px]">contact_support</span>
+<span>Unknown Faces Review Queue</span>
+<span class="px-1.5 py-0.2 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">3 Pending</span>
+</button>
+</div>
+<!-- Filter bar -->
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-1 bg-surface-container-low px-space-sm py-1 rounded-lg text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">security_update_good</span>
+<span>4-Hour Anti-Bounce Engine: ARMED</span>
+</div>
+<button class="flex items-center gap-1 px-space-sm py-1 bg-surface-container text-on-surface rounded-lg font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- TAB PANEL 1: Attendance Log -->
+<div class="flex flex-col gap-space-sm" id="panel-attendance">
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-2.5 px-space-md rounded-l">Subject / Profile</th>
+<th class="py-2.5 px-space-md">Role &amp; Dept</th>
+<th class="py-2.5 px-space-md">Cam Source &amp; Gate</th>
+<th class="py-2.5 px-space-md">Confidence &amp; Distance</th>
+<th class="py-2.5 px-space-md">Timestamp</th>
+<th class="py-2.5 px-space-md">Cooldown Timer</th>
+<th class="py-2.5 px-space-md rounded-r text-right">Access Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Attendance Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Sarah Jenkins, an enterprise AI Engineer, smiling warmly with neat auburn hair in a modern well-lit office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXrqmUfSi0gDHVCz2J11FJmRcbpQVyXdybOfsAbb62ab-JCov5fZyJe_QBYhx97gcB9505SnC6TBdTddbW4FvhbJRIeJ-9hP0LxQkP01WwZ3_6mSir8nz2wMsmColx0ZTEM-55Y5FKCUxp888bAGbzMjnXsFj5dVlim8mFCTSCGJmz7xZD_NMcI_jQYiOrgXQurqLx_niIrZz5Ix2KU3wO2YjPOX_A2wbnRFgPfsTw"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Sarah Jenkins</span>
+<span class="font-mono text-outline text-[11px]">EMP-1042</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="text-on-surface font-medium">Principal AI Engineer</span>
+<div class="text-outline text-[11px]">Applied Research Dept</div>
+</td>
+<td class="py-3 px-space-md font-mono">
+<span>CAM-01 (Turnstile 01)</span>
+<div class="text-secondary text-[11px]">Gate A-01 (South)</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="text-secondary font-bold">99.4% Match</span>
+</div>
+<div class="font-mono text-outline text-[11px]">Cosine: 0.18 | Latency: 14ms</div>
+</td>
+<td class="py-3 px-space-md font-mono text-on-surface">
+                  10:48:19 AM
+                </td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+                    3h 52m remaining
+                  </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    Checked In
+                  </span>
+</td>
+</tr>
+<!-- Attendance Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Marcus Vance, senior software architect with short beard and dark jacket, standing before minimalist office architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoq8hCR3rc5gxNkUOG9Kb8nEnrY5ZcRX-v1nEzOOiTxdi66fK9YCQvx7MR8iFY2319X9aoIs_4APgDnhe_VYKLJvTdS2gaTGMdWwXUmZLpb2bNQIscMY-GU76bMvS5fR4wv-T01WfgJaddQT432MSCN0mCuGKoY_4gF0dF08e7KCmi8GjY9QgG4qJWOHiUYv9V2P52YeJ8YN7_g6Su7Xza5W26m3WX0biGd7RTfIuk"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Marcus Vance</span>
+<span class="font-mono text-outline text-[11px]">EMP-1088</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="text-on-surface font-medium">Platform Architect</span>
+<div class="text-outline text-[11px]">Infrastructure &amp; Core</div>
+</td>
+<td class="py-3 px-space-md font-mono">
+<span>CAM-01 (Turnstile 02)</span>
+<div class="text-secondary text-[11px]">Gate A-02 (South)</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="text-secondary font-bold">98.9% Match</span>
+</div>
+<div class="font-mono text-outline text-[11px]">Cosine: 0.16 | Latency: 15ms</div>
+</td>
+<td class="py-3 px-space-md font-mono text-on-surface">
+                  10:41:02 AM
+                </td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+                    3h 45m remaining
+                  </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    Checked In
+                  </span>
+</td>
+</tr>
+<!-- Attendance Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait photo of Elena Rostova, VP of Design and user research, in a crisp linen navy shirt smiling against light wood interior walls." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeSHYYu5wH6ASmC9YpQ1ZAwP6NqEPQLlGJWbvBod5Q8b7ewnQUDkP9uYWT0in6i3WOXq9jmOJ-zdGhl12qBH3ztOAs9E6nXCMYKKB2yI3bqNqB9gcQ_bc9FGC6JC5M1FVjyV3ZcWDx8lSLVZrPzqqTcnBAbEyRzUNcMfuSgz2Pco8nBF_X2Nsj25JDhPuA1HjDRWDti4aJ9akertkCNL9CKnTZHZBoyXU0PHLM75fS"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Elena Rostova</span>
+<span class="font-mono text-outline text-[11px]">EMP-0921</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="text-on-surface font-medium">Head of Product Design</span>
+<div class="text-outline text-[11px]">Experience Studio</div>
+</td>
+<td class="py-3 px-space-md font-mono">
+<span>CAM-01 (Turnstile 01)</span>
+<div class="text-secondary text-[11px]">Gate A-01 (South)</div>
+</td>
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-xs font-label-md text-label-md">
+<span class="text-secondary font-bold">99.1% Match</span>
+</div>
+<div class="font-mono text-outline text-[11px]">Cosine: 0.17 | Latency: 16ms</div>
+</td>
+<td class="py-3 px-space-md font-mono text-on-surface">
+                  10:35:48 AM
+                </td>
+<td class="py-3 px-space-md">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">
+                    3h 39m remaining
+                  </span>
+</td>
+<td class="py-3 px-space-md text-right">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">
+                    Checked In
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- TAB PANEL 2: Unknown Faces Review Queue (Hidden by default, switched via JS) -->
+<div class="hidden flex-col gap-space-md" id="panel-unknowns">
+<div class="flex items-center justify-between">
+<p class="font-body-md text-body-md text-on-surface-variant">
+            These biometric vectors had no cosine distance ≤ 0.40 against registered employees or scheduled interview candidates in pgvector.
+          </p>
+<span class="font-label-sm text-label-sm text-outline">DBSCAN Clustering Enabled (eps=0.35)</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Unknown Crop 1 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm border-l-4 border-error" id="unknown-card-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-error">Cluster #U-882</span>
+<span class="font-mono text-[11px] text-outline">CAM-01 | 10:45 AM</span>
+</div>
+<div class="w-full aspect-square rounded overflow-hidden bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Security surveillance crop of an unknown middle-aged male in dark coat and eyeglasses looking towards turnstile gate with motion blur." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1O9Ny8Zya9-AnqlhBcZZO-mfntwIkBQ8cpxJ4Dv117a8bRtxgdGojo3xulFsFx2rIPIHH-24lqkjDClD550_6Ui0kF70lsOqL637-wJVp9zj1lDcXpniDmvr01oUq4-FiEZLTH7ruHRKDJrXlmwinjmi4QFBSiJKlUCSLgKI-GLNptOZT8nbQN84QXTTfBhYr_xAkXZc9dj7P75_i3wDwg4t56Jc82ktx9hxRJ0bp"/>
+<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-1.5 py-0.5 rounded text-[10px] font-mono">
+                ArcFace Vector: [0.041, -0.119, ... +510]
+              </div>
+</div>
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span>Closest Employee Dist:</span>
+<span class="font-mono text-error font-semibold">0.54 (&gt; 0.40)</span>
+</div>
+<div class="flex justify-between">
+<span>Detection Frequency:</span>
+<span class="font-bold text-on-surface">4 times today</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<button class="flex-1 bg-primary text-on-primary py-1.5 rounded font-label-sm text-label-sm hover:bg-primary-container transition-colors" onclick="resolveUnknown('unknown-card-1', 'Promoted to Candidate')">
+                Promote to Cand.
+              </button>
+<button class="flex-1 bg-surface-container text-on-surface py-1.5 rounded font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="resolveUnknown('unknown-card-1', 'Enrolled as Employee')">
+                Enroll Emp
+              </button>
+<button class="px-2 py-1.5 bg-surface-container text-outline rounded hover:text-error transition-colors" onclick="resolveUnknown('unknown-card-1', 'Ignored')">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Unknown Crop 2 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm border-l-4 border-error" id="unknown-card-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-error">Cluster #U-881</span>
+<span class="font-mono text-[11px] text-outline">CAM-02 | 10:18 AM</span>
+</div>
+<div class="w-full aspect-square rounded overflow-hidden bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="Security camera close crop of a courier with high visibility orange accent vest looking down at clipboard near building reception desk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLBLMCYXulrfWL1RS-L1UjHs6UpaVwDJ_80XqQ24lIl0Pk7G5xfyF9wDM0nhVnkU1TqKKzcNmYkF94mbqmOlY2tQ26wP9IvdKMtYbJQEDBhfVIyZbwR0bnhafZFbFLLCwkR86_B7cM3Qlg9R_L9eTjgI-Mo1bwrBm3XuLhV9qisEU3szzty0Hu-2LL4h4VxKY2AspU46rxS_yYHSWylGt2zRwfFQWkcc3nHYCV526K"/>
+<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-1.5 py-0.5 rounded text-[10px] font-mono">
+                ArcFace Vector: [-0.012, 0.088, ... +510]
+              </div>
+</div>
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span>Closest Employee Dist:</span>
+<span class="font-mono text-error font-semibold">0.61 (&gt; 0.40)</span>
+</div>
+<div class="flex justify-between">
+<span>Detection Frequency:</span>
+<span class="font-bold text-on-surface">1 time (Courier/Delivery)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<button class="flex-1 bg-primary text-on-primary py-1.5 rounded font-label-sm text-label-sm hover:bg-primary-container transition-colors" onclick="resolveUnknown('unknown-card-2', 'Promoted to Candidate')">
+                Promote to Cand.
+              </button>
+<button class="flex-1 bg-surface-container text-on-surface py-1.5 rounded font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="resolveUnknown('unknown-card-2', 'Enrolled as Employee')">
+                Enroll Emp
+              </button>
+<button class="px-2 py-1.5 bg-surface-container text-outline rounded hover:text-error transition-colors" onclick="resolveUnknown('unknown-card-2', 'Ignored')">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Unknown Crop 3 -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col gap-space-sm border-l-4 border-error" id="unknown-card-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-error">Cluster #U-879</span>
+<span class="font-mono text-[11px] text-outline">CAM-01 | 09:34 AM</span>
+</div>
+<div class="w-full aspect-square rounded overflow-hidden bg-surface-container-high relative">
+<img class="w-full h-full object-cover" data-alt="High angle security camera crop of a visitor with blonde ponytail and trenchcoat scanning a visitor pass at turnstiles." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzAmintFQT1EgeM8firsAx1S3iUouH-LBtghMZXXi7oKfyRjENMVhWTbnANd8QOu4L_Mkp5-iAKvFgeBSwX0YT1bYfj1OBRsw1UwZGwzb8KqTZ-4sPIsAs3jMM6cHObTktszhc0C3tXvjHvbp_c5-6TIaUzhxQ_xRx40pX_6zc2hatfAgdklSo6EOqYaF6InDyvsN6VE_f_jozrsBVTcf-H-Zkfqene9WzmDHge3bd"/>
+<div class="absolute bottom-2 left-2 bg-inverse-surface/80 text-inverse-on-surface px-1.5 py-0.5 rounded text-[10px] font-mono">
+                ArcFace Vector: [0.155, 0.021, ... +510]
+              </div>
+</div>
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span>Closest Employee Dist:</span>
+<span class="font-mono text-error font-semibold">0.49 (&gt; 0.40)</span>
+</div>
+<div class="flex justify-between">
+<span>Detection Frequency:</span>
+<span class="font-bold text-on-surface">2 times today</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<button class="flex-1 bg-primary text-on-primary py-1.5 rounded font-label-sm text-label-sm hover:bg-primary-container transition-colors" onclick="resolveUnknown('unknown-card-3', 'Promoted to Candidate')">
+                Promote to Cand.
+              </button>
+<button class="flex-1 bg-surface-container text-on-surface py-1.5 rounded font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" onclick="resolveUnknown('unknown-card-3', 'Enrolled as Employee')">
+                Enroll Emp
+              </button>
+<button class="px-2 py-1.5 bg-surface-container text-outline rounded hover:text-error transition-colors" onclick="resolveUnknown('unknown-card-3', 'Ignored')">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Functionality -->
+<script>
+    // Tab Switcher
+    function switchBottomTab(tab) {
+      const attendancePanel = document.getElementById('panel-attendance');
+      const unknownsPanel = document.getElementById('panel-unknowns');
+      const attendanceBtn = document.getElementById('tab-attendance-btn');
+      const unknownsBtn = document.getElementById('tab-unknowns-btn');
+
+      if (tab === 'attendance') {
+        attendancePanel.classList.remove('hidden');
+        unknownsPanel.classList.add('hidden');
+        
+        attendanceBtn.className = "flex items-center gap-space-xs font-title-md text-title-md text-primary font-bold pb-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary transition-all";
+        unknownsBtn.className = "flex items-center gap-space-xs font-title-md text-title-md text-on-surface-variant font-medium pb-2 hover:text-on-surface transition-all";
+      } else {
+        attendancePanel.classList.add('hidden');
+        unknownsPanel.classList.remove('hidden');
+
+        unknownsBtn.className = "flex items-center gap-space-xs font-title-md text-title-md text-primary font-bold pb-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-primary transition-all";
+        attendanceBtn.className = "flex items-center gap-space-xs font-title-md text-title-md text-on-surface-variant font-medium pb-2 hover:text-on-surface transition-all";
+      }
+    }
+
+    // Quick Trigger WhatsApp Action
+    function sendTokenAction(actionType) {
+      const alertBox = document.getElementById('dispatch-alert-msg');
+      alertBox.textContent = `Dispatching '${actionType}' token via WhatsApp to Arjun Mehta...`;
+      alertBox.classList.remove('hidden');
+      setTimeout(() => {
+        alertBox.textContent = `Token '${actionType}' acknowledged! Status: Delivered & Read.`;
+      }, 1200);
+      setTimeout(() => {
+        alertBox.classList.add('hidden');
+      }, 4000);
+    }
+
+    function triggerQuickWhatsApp(name) {
+      sendTokenAction("Come In Authorization");
+    }
+
+    // Resolve Unknown Card Action
+    function resolveUnknown(cardId, actionName) {
+      const card = document.getElementById(cardId);
+      if (card) {
+        card.innerHTML = `
+          <div class="p-space-lg flex flex-col items-center justify-center text-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[36px]">task_alt</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">${actionName}</span>
+            <span class="font-body-sm text-body-sm text-outline">pgvector cluster record updated in database.</span>
+          </div>
+        `;
+        setTimeout(() => {
+          card.style.opacity = '0.4';
+        }, 1500);
+      }
+    }
+
+    // Toggle Stream simulation
+    const streamBtn = document.getElementById('stream-toggle-btn');
+    let isStreaming = true;
+    streamBtn.addEventListener('click', () => {
+      isStreaming = !isStreaming;
+      if (isStreaming) {
+        streamBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">pause</span><span>Streaming</span>';
+        streamBtn.className = 'flex items-center gap-1 bg-primary text-on-primary px-space-sm py-1 rounded font-label-sm text-label-sm shadow hover:bg-primary-container transition-colors';
+      } else {
+        streamBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]">play_arrow</span><span>Paused</span>';
+        streamBtn.className = 'flex items-center gap-1 bg-surface-container text-on-surface px-space-sm py-1 rounded font-label-sm text-label-sm shadow hover:bg-surface-container-high transition-colors';
+      }
+    });
+
+    // Real-time clock updater
+    function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        const now = new Date();
+        const utcStr = now.toISOString().split('T')[1].split('.')[0] + ' UTC';
+        clockEl.textContent = utcStr;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</div></main></div></body></html>

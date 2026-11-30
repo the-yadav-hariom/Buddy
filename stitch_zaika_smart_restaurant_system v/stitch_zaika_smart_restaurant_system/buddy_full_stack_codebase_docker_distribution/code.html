@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary":"#ffffff","surface-container-high":"#e2e7ff","secondary":"#006c49","on-error":"#ffffff","background":"#faf8ff","on-primary-container":"#eeefff","on-surface-variant":"#434655","surface-tint":"#0053db","surface-dim":"#d2d9f4","tertiary-fixed":"#ffddb8","on-surface":"#131b2e","on-tertiary-fixed":"#2a1700","tertiary-fixed-dim":"#ffb95f","secondary-fixed-dim":"#4edea3","on-secondary-container":"#00714d","primary-fixed":"#dbe1ff","primary-container":"#2563eb","on-secondary-fixed":"#002113","inverse-on-surface":"#eef0ff","surface-container-lowest":"#ffffff","surface-container":"#eaedff","outline":"#737686","surface-container-low":"#f2f3ff","on-secondary-fixed-variant":"#005236","secondary-fixed":"#6ffbbe","outline-variant":"#c3c6d7","surface-variant":"#dae2fd","on-error-container":"#93000a","secondary-container":"#6cf8bb","surface":"#faf8ff","on-tertiary-fixed-variant":"#653e00","surface-container-highest":"#dae2fd","on-secondary":"#ffffff","on-tertiary-container":"#ffeedd","error":"#ba1a1a","surface-bright":"#faf8ff","tertiary":"#784b00","error-container":"#ffdad6","on-background":"#131b2e","primary-fixed-dim":"#b4c5ff","inverse-surface":"#283044","on-primary-fixed":"#00174b","tertiary-container":"#996100","on-primary-fixed-variant":"#003ea8","on-tertiary":"#ffffff","inverse-primary":"#b4c5ff","primary":"#004ac6"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-md":"1rem","space-xs":"0.25rem","gutter":"1rem","space-lg":"1.5rem","space-xl":"2rem","margin":"1.5rem"},"fontFamily":{"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"title-md":["Plus Jakarta Sans"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"title-md":["16px",{"lineHeight":"22px","fontWeight":"600"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50"><div class="h-16 w-full px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="h-9 px-space-sm bg-primary rounded-lg flex items-center gap-space-xs text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">fingerprint</span><span class="font-headline-sm text-headline-sm tracking-tight">BUDDY</span></div><span class="font-label-sm text-label-sm uppercase px-space-xs py-0.5 rounded bg-surface-container-high text-primary">v2.4-PROD</span></div><div class="hidden xl:flex items-center gap-space-sm pl-space-md border-l border-outline-variant"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-secondary-container text-on-secondary-container"><span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm font-semibold tracking-wide uppercase">WS: ACTIVE</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">speed</span><span>P95: 14ms</span><span class="text-outline-variant">|</span><span class="text-secondary font-semibold">5 FPS</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-secondary">security</span><span>pgvector: SYNCED</span></div></div></div><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-xs text-on-surface-variant bg-surface-container-low px-space-sm py-1.5 rounded-lg border border-outline-variant"><span class="material-symbols-outlined text-[16px]">terminal</span><span class="font-label-sm text-label-sm">Node: cluster-edge-01a</span></div><button class="flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><button class="flex items-center justify-center p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-xs px-space-sm"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Core Navigation</span></div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-semibold rounded-lg"><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="live-face-stream-&amp;-overlay" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span>Live Stream &amp; Overlay</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-1:-db-&amp;-pgvector-schema" href="#"><span class="material-symbols-outlined text-[20px]">dataset</span>pgvector Schema</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-2:-face-engine-&amp;-pipeline" href="#"><span class="material-symbols-outlined text-[20px]">memory</span>Face Engine Pipeline</a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="module-3:-candidate-&amp;-employee-management" href="#"><span class="material-symbols-outlined text-[20px]">badge</span>HR &amp; Employees</a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 transition-all bg-primary-container text-on-primary font-semibold rounded-lg" data-path="full-stack-codebase-&amp;-docker" href="#"><span class="material-symbols-outlined text-[20px]">layers</span>Codebase &amp; Docker</a></nav></div><div class="px-space-md"><div class="p-space-sm bg-surface-container-low rounded-lg border border-outline-variant flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">GPU ACCEL</span><span class="font-label-sm text-label-sm text-secondary font-bold">CUDA 12.2</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-secondary h-1.5 rounded-full" style="width: 42%"></div></div><div class="flex justify-between font-label-sm text-label-sm text-outline"><span>VRAM: 6.8 / 16GB</span><span>42%</span></div></div></div></aside><div class="pl-64"><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Technical Header / Breadcrumbs & Context HUD -->
+<section class="w-full px-space-lg py-space-md bg-surface-container-low shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span class="uppercase tracking-widest font-semibold">BUDDY Core</span>
+<span>/</span>
+<span class="text-on-surface-variant font-medium">Architecture &amp; Distribution</span>
+<span>/</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">Monorepo v2.4</span>
+</div>
+<div class="flex items-center gap-space-md mt-1">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Full-Stack Codebase &amp; Docker Runbook</h1>
+<span class="hidden sm:inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          CUDA 12.2 • InsightFace 0.7.3
+        </span>
+</div>
+</div>
+<!-- Quick Action / Docker Launcher CTA Bar -->
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all shadow-sm active:scale-95" id="copyDockerCommandBtn" onclick="copyDockerRunCommand()">
+<span class="material-symbols-outlined text-[18px] text-primary">terminal</span>
+<span class="font-mono text-body-sm text-on-surface-variant">docker compose up -d</span>
+<span class="material-symbols-outlined text-[16px] text-outline" id="copyFeedback">content_copy</span>
+</button>
+<a class="flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-primary hover:bg-surface-tint text-on-primary font-label-lg text-label-lg transition-all shadow-sm hover:shadow" href="#quickstartTerminal">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span>Spin Runbook</span>
+</a>
+</div>
+</section>
+<!-- Performance & Pipeline Benchmarks HUD -->
+<section class="w-full px-space-lg py-space-md bg-surface">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Metric 1: Ingestion latency -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Embed Inference</span>
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+</div>
+<div class="mt-2 flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">12.4</span>
+<span class="font-label-lg text-label-lg text-secondary font-bold">ms</span>
+</div>
+<div class="mt-2 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>P95: 18.1ms</span>
+<span class="text-secondary font-semibold">ArcFace buffalo_l</span>
+</div>
+</div>
+<!-- Metric 2: pgvector Query Time -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">HNSW Cosine Scan</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">manage_search</span>
+</div>
+<div class="mt-2 flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">1.8</span>
+<span class="font-label-lg text-label-lg text-secondary font-bold">ms</span>
+</div>
+<div class="mt-2 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>50,000 vectors</span>
+<span class="text-primary font-semibold">m=16, ef=64</span>
+</div>
+</div>
+<!-- Metric 3: Backpressure & Throttling -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Frame Stream Lock</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">hourglass_top</span>
+</div>
+<div class="mt-2 flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-on-surface tracking-tight">0.0%</span>
+<span class="font-label-lg text-label-lg text-secondary font-bold">leak</span>
+</div>
+<div class="mt-2 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Dropped if isProcessing</span>
+<span class="text-secondary font-semibold">100% Non-Blocking</span>
+</div>
+</div>
+<!-- Metric 4: Test Suite Status -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Vitest Suite</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+</div>
+<div class="mt-2 flex items-baseline gap-space-xs">
+<span class="font-display-lg text-display-lg text-secondary tracking-tight">14 / 14</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant">passed</span>
+</div>
+<div class="mt-2 flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Coverage: 94.2%</span>
+<span class="text-secondary font-semibold">All Tests Green</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Layout: Monorepo Explorer (Left) + Multi-Tab Code IDE (Right) -->
+<section class="w-full px-space-lg py-space-md grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- LEFT PANEL: Interactive Monorepo Tree (4 Columns on Desktop) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+<span class="font-title-md text-title-md text-on-surface">Monorepo Topology</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono">pnpm + docker</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          Unified polyglot repository separating the real-time TypeScript orchestration gateway from the GPU ArcFace Python microservice and React canvas frontend.
+        </p>
+<!-- Interactive File Tree -->
+<div class="flex flex-col font-mono text-body-sm space-y-1">
+<!-- /server -->
+<div class="group">
+<div class="flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container cursor-pointer select-none text-on-surface font-semibold" onclick="toggleFolder('folder-server', this)">
+<span class="material-symbols-outlined text-[18px] text-tertiary transition-transform duration-200 group-data-[open=false]:-rotate-90">folder_open</span>
+<span class="text-primary font-bold">/server</span>
+<span class="ml-auto font-label-sm text-label-sm text-outline font-sans">Node 20 • Express</span>
+</div>
+<div class="pl-5 flex flex-col border-l-2 border-surface-container-high ml-2 space-y-0.5 mt-0.5" id="folder-server">
+<button class="w-full text-left flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" onclick="switchTab('tab-schema')">
+<span class="material-symbols-outlined text-[16px] text-tertiary">dataset</span>
+<span class="truncate">prisma/schema.prisma</span>
+<span class="ml-auto font-label-sm text-label-sm text-secondary font-sans font-bold">pgvector</span>
+</button>
+<button class="w-full text-left flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" onclick="switchTab('tab-recognition')">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span class="truncate">src/services/recognition.service.ts</span>
+</button>
+<button class="w-full text-left flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" onclick="switchTab('tab-whatsapp')">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span class="truncate">src/providers/WhatsAppNotifier.ts</span>
+</button>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">src/app.ts (Helmet, Zod, JWT)</span>
+</div>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span class="truncate">src/providers/face/FaceProvider.ts</span>
+</div>
+</div>
+</div>
+<!-- /face-service -->
+<div class="group mt-2">
+<div class="flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container cursor-pointer select-none text-on-surface font-semibold" onclick="toggleFolder('folder-face', this)">
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform duration-200">folder_open</span>
+<span class="text-secondary font-bold">/face-service</span>
+<span class="ml-auto font-label-sm text-label-sm text-outline font-sans">Python 3.11</span>
+</div>
+<div class="pl-5 flex flex-col border-l-2 border-surface-container-high ml-2 space-y-0.5 mt-0.5" id="folder-face">
+<button class="w-full text-left flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" onclick="switchTab('tab-python')">
+<span class="material-symbols-outlined text-[16px] text-secondary">terminal</span>
+<span class="truncate">main.py (FastAPI ArcFace)</span>
+</button>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">description</span>
+<span class="truncate">requirements.txt (onnxruntime-gpu)</span>
+</div>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">memory</span>
+<span class="truncate">models/buffalo_l/w600k_r50.onnx</span>
+</div>
+</div>
+</div>
+<!-- /client -->
+<div class="group mt-2">
+<div class="flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container cursor-pointer select-none text-on-surface font-semibold" onclick="toggleFolder('folder-client', this)">
+<span class="material-symbols-outlined text-[18px] text-primary transition-transform duration-200">folder_open</span>
+<span class="text-primary font-bold">/client</span>
+<span class="ml-auto font-label-sm text-label-sm text-outline font-sans">React 18 + Canvas</span>
+</div>
+<div class="pl-5 flex flex-col border-l-2 border-surface-container-high ml-2 space-y-0.5 mt-0.5" id="folder-client">
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+<span class="truncate">src/components/BiometricOverlay.tsx</span>
+</div>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+<span class="truncate">src/hooks/useCameraStream.ts</span>
+</div>
+</div>
+</div>
+<!-- Root configs -->
+<div class="pt-2 flex flex-col space-y-0.5">
+<button class="w-full text-left flex items-center gap-space-xs py-1 px-space-xs rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant hover:text-on-surface" onclick="switchTab('tab-docker')">
+<span class="material-symbols-outlined text-[16px] text-primary">grid_view</span>
+<span class="truncate font-semibold text-primary">docker-compose.yml</span>
+</button>
+<div class="flex items-center gap-space-xs py-1 px-space-xs text-outline opacity-80">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="truncate">README.md (Architecture &amp; Runbook)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Architecture Stack Specs Pill Box -->
+<div class="p-space-md bg-surface-container-low rounded-xl shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Engine Architecture Guardrails</span>
+<div class="flex flex-col gap-space-xs text-body-sm">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-on-surface-variant">Embedding Dimensionality</span>
+<span class="font-mono font-bold text-primary">512-float32</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-on-surface-variant">Distance Metric</span>
+<span class="font-mono font-bold text-secondary">Cosine Distance (&lt;=&gt;)</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-on-surface-variant">Identity Match Cutoff</span>
+<span class="font-mono font-bold text-primary">Cosine Dist ≤ 0.38</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<span class="text-on-surface-variant">Attendance Dedup Window</span>
+<span class="font-mono font-bold text-tertiary">4 Hours (In-Mem LRU)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Multi-Tab Code IDE (8 Columns on Desktop) -->
+<div class="lg:col-span-8 flex flex-col rounded-xl overflow-hidden shadow-md bg-surface-container-lowest">
+<!-- Tab Bar -->
+<div class="flex items-center overflow-x-auto bg-surface-container-low px-space-sm pt-space-xs gap-1 border-b border-surface-container-high">
+<button class="tab-btn active flex items-center gap-space-xs px-space-md py-2.5 rounded-t-lg font-mono text-body-sm font-semibold transition-all bg-surface-container-lowest text-primary shadow-sm" id="btn-schema" onclick="switchTab('tab-schema')">
+<span class="material-symbols-outlined text-[16px] text-tertiary">dataset</span>
+<span>schema.sql / pgvector</span>
+</button>
+<button class="tab-btn flex items-center gap-space-xs px-space-md py-2.5 rounded-t-lg font-mono text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="btn-recognition" onclick="switchTab('tab-recognition')">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>recognition.service.ts</span>
+</button>
+<button class="tab-btn flex items-center gap-space-xs px-space-md py-2.5 rounded-t-lg font-mono text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="btn-python" onclick="switchTab('tab-python')">
+<span class="material-symbols-outlined text-[16px] text-secondary">terminal</span>
+<span>face_service/main.py</span>
+</button>
+<button class="tab-btn flex items-center gap-space-xs px-space-md py-2.5 rounded-t-lg font-mono text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="btn-whatsapp" onclick="switchTab('tab-whatsapp')">
+<span class="material-symbols-outlined text-[16px] text-secondary">chat</span>
+<span>WhatsAppNotifier.ts</span>
+</button>
+<button class="tab-btn flex items-center gap-space-xs px-space-md py-2.5 rounded-t-lg font-mono text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface hover:bg-surface-container" id="btn-docker" onclick="switchTab('tab-docker')">
+<span class="material-symbols-outlined text-[16px] text-primary">layers</span>
+<span>docker-compose.yml</span>
+</button>
+</div>
+<!-- Code Inspector Header (Meta toolbar) -->
+<div class="px-space-md py-2 bg-surface-container-low flex items-center justify-between text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-space-sm">
+<span class="font-mono font-semibold text-on-surface" id="tabPathIndicator">server/prisma/migrations/001_pgvector_init.sql</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container-high text-outline text-label-sm font-mono">UTF-8</span>
+<span class="text-secondary font-bold font-label-sm text-label-sm">SYNTAX VALIDATED</span>
+</div>
+<button class="flex items-center gap-1 hover:text-on-surface text-outline transition-colors text-label-sm" onclick="copyActiveCodeBlock()">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy Snippet</span>
+</button>
+</div>
+<!-- Code Viewer Containers -->
+<div class="relative bg-surface-container-lowest p-space-md overflow-x-auto max-h-[580px] font-mono text-body-sm leading-relaxed">
+<!-- TAB 1: schema.sql & pgvector DDL -->
+<div class="tab-pane block" id="tab-schema">
+<pre class="text-on-surface select-all"><span class="text-tertiary">-- =========================================================================</span>
+<span class="text-tertiary">-- BUDDY BIOMETRICS: pgvector Extension &amp; High-Dimensional Vector DDL</span>
+<span class="text-tertiary">-- Model: InsightFace ArcFace buffalo_l (512 float32 embeddings)</span>
+<span class="text-tertiary">-- =========================================================================</span>
+
+<span class="text-primary font-bold">CREATE EXTENSION IF NOT EXISTS</span> <span class="text-secondary font-bold">vector</span>;
+
+<span class="text-tertiary">-- 1. Employees Biometric Store</span>
+<span class="text-primary font-bold">CREATE TABLE</span> <span class="text-on-surface font-bold">employees</span> (
+  id                  <span class="text-secondary">UUID</span> <span class="text-primary font-bold">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  badge_id            <span class="text-secondary">VARCHAR(64) UNIQUE NOT NULL</span>,
+  full_name           <span class="text-secondary">VARCHAR(255) NOT NULL</span>,
+  department          <span class="text-secondary">VARCHAR(128) NOT NULL</span>,
+  phone_number        <span class="text-secondary">VARCHAR(32) NOT NULL</span>,  <span class="text-tertiary">-- WhatsApp delivery target (E.164)</span>
+  face_embedding      <span class="text-secondary font-bold">vector(512)</span> <span class="text-primary font-bold">NOT NULL</span>, <span class="text-tertiary">-- Normalized L2 unit vector</span>
+  status              <span class="text-secondary">VARCHAR(32) DEFAULT 'active'</span>,
+  enrolled_at         <span class="text-secondary">TIMESTAMPTZ DEFAULT NOW()</span>,
+  updated_at         <span class="text-secondary">TIMESTAMPTZ DEFAULT NOW()</span>
+);
+
+<span class="text-tertiary">-- HNSW Index for ultra-low latency sub-millisecond approximate nearest neighbor lookup</span>
+<span class="text-primary font-bold">CREATE INDEX</span> idx_employees_face_hnsw
+  <span class="text-primary font-bold">ON</span> employees
+  <span class="text-primary font-bold">USING</span> <span class="text-secondary font-bold">hnsw</span> (face_embedding <span class="text-secondary font-bold">vector_cosine_ops</span>)
+  <span class="text-primary font-bold">WITH</span> (m = 16, ef_construction = 64);
+
+<span class="text-tertiary">-- 2. Interview Candidates (temporary biometrics with auto-expiry)</span>
+<span class="text-primary font-bold">CREATE TABLE</span> <span class="text-on-surface font-bold">candidates</span> (
+  id                  <span class="text-secondary">UUID</span> <span class="text-primary font-bold">PRIMARY KEY DEFAULT</span> gen_random_uuid(),
+  email               <span class="text-secondary">VARCHAR(255) UNIQUE NOT NULL</span>,
+  full_name           <span class="text-secondary">VARCHAR(255) NOT NULL</span>,
+  interview_scheduled <span class="text-secondary">TIMESTAMPTZ NOT NULL</span>,
+  face_embedding      <span class="text-secondary font-bold">vector(512)</span> <span class="text-primary font-bold">NOT NULL</span>,
+  check_in_status     <span class="text-secondary">VARCHAR(32) DEFAULT 'WAITING'</span>,
+  expires_at          <span class="text-secondary">TIMESTAMPTZ NOT NULL</span>
+);
+
+<span class="text-tertiary">-- 3. Live Verification &amp; Attendance Log</span>
+<span class="text-primary font-bold">CREATE TABLE</span> <span class="text-on-surface font-bold">attendance_events</span> (
+  id                  <span class="text-secondary">BIGSERIAL PRIMARY KEY</span>,
+  person_type         <span class="text-secondary">VARCHAR(32) NOT NULL</span>, <span class="text-tertiary">-- 'EMPLOYEE' | 'CANDIDATE' | 'UNKNOWN'</span>
+  person_id           <span class="text-secondary">UUID REFERENCES</span> employees(id) <span class="text-primary font-bold">ON DELETE SET NULL</span>,
+  cosine_distance     <span class="text-secondary">FLOAT8 NOT NULL</span>,
+  confidence_pct      <span class="text-secondary">FLOAT8 NOT NULL</span>,
+  camera_source       <span class="text-secondary">VARCHAR(64) NOT NULL</span>,
+  created_at          <span class="text-secondary">TIMESTAMPTZ DEFAULT NOW()</span>
+);
+
+<span class="text-tertiary">-- 4. Fast Cosine Distance Match Query (Cosine Distance = 1.0 - Cosine Similarity)</span>
+<span class="text-tertiary">-- Distance &lt; 0.38 represents a strict positive facial match (~99.8% LFW accuracy)</span>
+<span class="text-primary font-bold">SELECT</span> id, full_name, badge_id,
+       (face_embedding <span class="text-secondary font-bold">&lt;=&gt;</span> <span class="text-tertiary">$1::vector</span>) <span class="text-primary font-bold">AS</span> cosine_dist
+<span class="text-primary font-bold">FROM</span> employees
+<span class="text-primary font-bold">WHERE</span> (face_embedding <span class="text-secondary font-bold">&lt;=&gt;</span> <span class="text-tertiary">$1::vector</span>) &lt; 0.38
+<span class="text-primary font-bold">ORDER BY</span> cosine_dist <span class="text-primary font-bold">ASC</span>
+<span class="text-primary font-bold">LIMIT</span> 1;</pre>
+</div>
+<!-- TAB 2: recognition.service.ts -->
+<div class="tab-pane hidden" id="tab-recognition">
+<pre class="text-on-surface select-all"><span class="text-tertiary">/**
+ * recognition.service.ts
+ * Real-time biometric stream processing with frame-dropping backpressure,
+ * sub-process InsightFace offloading, and 4-hour attendance cooldown locks.
+ */</span>
+<span class="text-primary font-bold">import</span> { PrismaClient } <span class="text-primary font-bold">from</span> <span class="text-secondary">'@prisma/client'</span>;
+<span class="text-primary font-bold">import</span> axios <span class="text-primary font-bold">from</span> <span class="text-secondary">'axios'</span>;
+<span class="text-primary font-bold">import</span> { LRUCache } <span class="text-primary font-bold">from</span> <span class="text-secondary">'lru-cache'</span>;
+<span class="text-primary font-bold">import</span> { WhatsAppNotifier } <span class="text-primary font-bold">from</span> <span class="text-secondary">'../providers/WhatsAppNotifier'</span>;
+
+<span class="text-primary font-bold">interface</span> FramePayload {
+  cameraId: <span class="text-secondary">string</span>;
+  imageBufferB64: <span class="text-secondary">string</span>; <span class="text-tertiary">// JPEG payload</span>
+  timestamp: <span class="text-secondary">number</span>;
+}
+
+<span class="text-primary font-bold">export class</span> <span class="text-on-surface font-bold">BiometricRecognitionEngine</span> {
+  <span class="text-primary font-bold">private</span> isProcessing = <span class="text-tertiary font-bold">false</span>;
+  <span class="text-primary font-bold">private</span> prisma = <span class="text-primary font-bold">new</span> PrismaClient();
+  <span class="text-primary font-bold">private</span> notifier = <span class="text-primary font-bold">new</span> WhatsAppNotifier();
+  
+  <span class="text-tertiary">// Attendance cooldown cache: Employee ID -&gt; Epoch timestamp (4h TTL)</span>
+  <span class="text-primary font-bold">private</span> cooldownCache = <span class="text-primary font-bold">new</span> LRUCache&lt;<span class="text-secondary">string</span>, <span class="text-secondary">number</span>&gt;({
+    max: 10_000,
+    ttl: 1000 * 60 * 60 * 4, <span class="text-tertiary">// 4 Hours deduplication window</span>
+  });
+
+  <span class="text-primary font-bold">public async</span> processFrame(payload: FramePayload): Promise&lt;any&gt; {
+    <span class="text-tertiary">// 1. CRITICAL: Frame dropping backpressure prevents queue pile-up</span>
+    <span class="text-primary font-bold">if</span> (<span class="text-primary font-bold">this</span>.isProcessing) {
+      <span class="text-primary font-bold">return</span> { dropped: <span class="text-secondary font-bold">true</span>, reason: <span class="text-secondary">'BACKPRESSURE_BUSY'</span> };
+    }
+
+    <span class="text-primary font-bold">try</span> {
+      <span class="text-primary font-bold">this</span>.isProcessing = <span class="text-secondary font-bold">true</span>;
+      <span class="text-primary font-bold">const</span> t0 = performance.now();
+
+      <span class="text-tertiary">// 2. Call local Python FastAPI ArcFace microservice</span>
+      <span class="text-primary font-bold">const</span> res = <span class="text-primary font-bold">await</span> axios.post(<span class="text-secondary">'http://face-service:8000/embed'</span>, {
+        image_base64: payload.imageBufferB64,
+      }, { timeout: 350 });
+
+      <span class="text-primary font-bold">const</span> { faces } = res.data;
+      <span class="text-primary font-bold">if</span> (!faces || faces.length === 0) {
+        <span class="text-primary font-bold">return</span> { status: <span class="text-secondary">'NO_FACE_DETECTED'</span>, latency: performance.now() - t0 };
+      }
+
+      <span class="text-tertiary">// Process primary face candidate</span>
+      <span class="text-primary font-bold">const</span> primaryFace = faces[0];
+      <span class="text-primary font-bold">const</span> embeddingStr = <span class="text-secondary">`[${primaryFace.embedding.join(',')}]`</span>;
+
+      <span class="text-tertiary">// 3. Query PostgreSQL with pgvector cosine distance operator (&lt;=&gt;)</span>
+      <span class="text-primary font-bold">const</span> matches: <span class="text-secondary">any[]</span> = <span class="text-primary font-bold">await</span> <span class="text-primary font-bold">this</span>.prisma.$queryRaw`
+        SELECT id, badge_id, full_name, phone_number,
+               (face_embedding &lt;=&gt; ${embeddingStr}::vector) AS dist
+        FROM employees
+        WHERE (face_embedding &lt;=&gt; ${embeddingStr}::vector) &lt; 0.38
+        ORDER BY dist ASC
+        LIMIT 1;
+      `;
+
+      <span class="text-primary font-bold">if</span> (matches.length &gt; 0) {
+        <span class="text-primary font-bold">const</span> emp = matches[0];
+        <span class="text-primary font-bold">const</span> distance = Number(emp.dist);
+        <span class="text-primary font-bold">const</span> confidence = Math.max(0, Math.round((1.0 - distance) * 100));
+
+        <span class="text-tertiary">// 4. Attendance Cooldown Check</span>
+        <span class="text-primary font-bold">const</span> lastRecorded = <span class="text-primary font-bold">this</span>.cooldownCache.get(emp.id);
+        <span class="text-primary font-bold">let</span> notified = <span class="text-secondary font-bold">false</span>;
+
+        <span class="text-primary font-bold">if</span> (!lastRecorded) {
+          <span class="text-primary font-bold">this</span>.cooldownCache.set(emp.id, Date.now());
+          <span class="text-primary font-bold">await</span> <span class="text-primary font-bold">this</span>.recordAttendance(emp.id, distance, confidence, payload.cameraId);
+          <span class="text-primary font-bold">await</span> <span class="text-primary font-bold">this</span>.notifier.sendWelcomeConfirmation(emp.phone_number, emp.full_name);
+          notified = <span class="text-secondary font-bold">true</span>;
+        }
+
+        <span class="text-primary font-bold">return</span> {
+          match: <span class="text-secondary font-bold">true</span>,
+          identity: emp.full_name,
+          badgeId: emp.badge_id,
+          confidence,
+          cooldownActive: !notified,
+          bbox: primaryFace.bbox,
+          totalLatencyMs: Math.round(performance.now() - t0),
+        };
+      }
+
+      <span class="text-primary font-bold">return</span> { match: <span class="text-secondary font-bold">false</span>, bbox: primaryFace.bbox, latency: performance.now() - t0 };
+    } <span class="text-primary font-bold">finally</span> {
+      <span class="text-primary font-bold">this</span>.isProcessing = <span class="text-secondary font-bold">false</span>;
+    }
+  }
+
+  <span class="text-primary font-bold">private async</span> recordAttendance(empId: <span class="text-secondary">string</span>, dist: <span class="text-secondary">number</span>, conf: <span class="text-secondary">number</span>, cam: <span class="text-secondary">string</span>) {
+    <span class="text-primary font-bold">return</span> <span class="text-primary font-bold">this</span>.prisma.attendance_events.create({
+      data: {
+        person_type: <span class="text-secondary">'EMPLOYEE'</span>,
+        person_id: empId,
+        cosine_distance: dist,
+        confidence_pct: conf,
+        camera_source: cam,
+      }
+    });
+  }
+}</pre>
+</div>
+<!-- TAB 3: face_service/main.py -->
+<div class="tab-pane hidden" id="tab-python">
+<pre class="text-on-surface select-all"><span class="text-tertiary"># -*- coding: utf-8 -*-</span>
+<span class="text-tertiary">"""
+FastAPI Microservice: GPU-accelerated RetinaFace Alignment + ArcFace (buffalo_l)
+Runs under CUDA 12.2 on ONNX Runtime Execution Provider
+"""</span>
+<span class="text-primary font-bold">import</span> base64
+<span class="text-primary font-bold">import</span> io
+<span class="text-primary font-bold">import</span> numpy <span class="text-primary font-bold">as</span> np
+<span class="text-primary font-bold">from</span> PIL <span class="text-primary font-bold">import</span> Image
+<span class="text-primary font-bold">from</span> fastapi <span class="text-primary font-bold">import</span> FastAPI, HTTPException
+<span class="text-primary font-bold">from</span> pydantic <span class="text-primary font-bold">import</span> BaseModel
+<span class="text-primary font-bold">import</span> insightface
+<span class="text-primary font-bold">from</span> insightface.app <span class="text-primary font-bold">import</span> FaceAnalysis
+
+app = FastAPI(title=<span class="text-secondary">"BUDDY ArcFace Buffalo_L Extraction Engine"</span>, version=<span class="text-secondary">"2.4.0"</span>)
+
+<span class="text-tertiary"># Initialize InsightFace with CUDA ONNXRuntime</span>
+face_app = FaceAnalysis(name=<span class="text-secondary">"buffalo_l"</span>, providers=[<span class="text-secondary">"CUDAExecutionProvider"</span>, <span class="text-secondary">"CPUExecutionProvider"</span>])
+face_app.prepare(ctx_id=0, det_size=(640, 640))
+
+<span class="text-primary font-bold">class</span> <span class="text-on-surface font-bold">EmbeddingRequest</span>(BaseModel):
+    image_base64: <span class="text-secondary">str</span>
+
+<span class="text-primary font-bold">class</span> <span class="text-on-surface font-bold">FaceOutput</span>(BaseModel):
+    bbox: <span class="text-secondary">list[int]</span>
+    landmarks: <span class="text-secondary">list[list[float]]</span>
+    det_score: <span class="text-secondary">float</span>
+    embedding: <span class="text-secondary">list[float]</span>
+
+@app.post(<span class="text-secondary">"/embed"</span>, response_model=<span class="text-secondary">dict</span>)
+<span class="text-primary font-bold">async def</span> extract_facial_embeddings(req: EmbeddingRequest):
+    <span class="text-primary font-bold">try</span>:
+        <span class="text-tertiary"># 1. Base64 decode to OpenCV uint8 BGR representation</span>
+        img_bytes = base64.b64decode(req.image_base64)
+        pil_img = Image.open(io.BytesIO(img_bytes)).convert(<span class="text-secondary">"RGB"</span>)
+        img_np = np.array(pil_img)[:, :, ::-1] <span class="text-tertiary"># Convert RGB -&gt; BGR</span>
+
+        <span class="text-tertiary"># 2. Run RetinaFace Landmark Alignment + ArcFace L2 normalized vector generation</span>
+        raw_faces = face_app.get(img_np)
+        
+        results = []
+        <span class="text-primary font-bold">for</span> face <span class="text-primary font-bold">in</span> raw_faces:
+            <span class="text-tertiary"># L2 normalization guarantees unit hypersphere (euclidean distance &lt;=&gt; cosine)</span>
+            normed_embedding = face.normed_embedding.tolist()
+            results.append({
+                <span class="text-secondary">"bbox"</span>: [int(x) <span class="text-primary font-bold">for</span> x <span class="text-primary font-bold">in</span> face.bbox],
+                <span class="text-secondary">"landmarks"</span>: face.kps.tolist(),
+                <span class="text-secondary">"det_score"</span>: float(face.det_score),
+                <span class="text-secondary">"embedding"</span>: normed_embedding  <span class="text-tertiary"># 512 float32 array</span>
+            })
+
+        <span class="text-primary font-bold">return</span> {<span class="text-secondary">"count"</span>: len(results), <span class="text-secondary">"faces"</span>: results}
+
+    <span class="text-primary font-bold">except</span> Exception <span class="text-primary font-bold">as</span> err:
+        <span class="text-primary font-bold">raise</span> HTTPException(status_code=500, detail=str(err))
+
+@app.get(<span class="text-secondary">"/health"</span>)
+<span class="text-primary font-bold">def</span> health():
+    <span class="text-primary font-bold">return</span> {<span class="text-secondary">"status"</span>: <span class="text-secondary">"READY"</span>, <span class="text-secondary">"model"</span>: <span class="text-secondary">"buffalo_l"</span>, <span class="text-secondary">"gpu_accelerated"</span>: True}</pre>
+</div>
+<!-- TAB 4: WhatsAppNotifier.ts -->
+<div class="tab-pane hidden" id="tab-whatsapp">
+<pre class="text-on-surface select-all"><span class="text-tertiary">/**
+ * WhatsAppNotifier.ts
+ * Integrates Meta WhatsApp Business Cloud API v19.0
+ * Instant templated push upon biometric verification at office turnstile
+ */</span>
+<span class="text-primary font-bold">import</span> axios <span class="text-primary font-bold">from</span> <span class="text-secondary">'axios'</span>;
+
+<span class="text-primary font-bold">export interface</span> INotifier {
+  sendWelcomeConfirmation(phone: <span class="text-secondary">string</span>, name: <span class="text-secondary">string</span>): Promise&lt;<span class="text-secondary">boolean</span>&gt;;
+}
+
+<span class="text-primary font-bold">export class</span> <span class="text-on-surface font-bold">WhatsAppNotifier</span> <span class="text-primary font-bold">implements</span> INotifier {
+  <span class="text-primary font-bold">private readonly</span> apiUrl: <span class="text-secondary">string</span>;
+  <span class="text-primary font-bold">private readonly</span> authToken: <span class="text-secondary">string</span>;
+
+  <span class="text-primary font-bold">constructor</span>() {
+    <span class="text-primary font-bold">const</span> phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID || <span class="text-secondary">'1048293781920'</span>;
+    <span class="text-primary font-bold">this</span>.apiUrl = <span class="text-secondary">`https://graph.facebook.com/v19.0/${phoneId}/messages`</span>;
+    <span class="text-primary font-bold">this</span>.authToken = process.env.WHATSAPP_BEARER_TOKEN || <span class="text-secondary">'EAAG_dummy_token_buddy'</span>;
+  }
+
+  <span class="text-primary font-bold">public async</span> sendWelcomeConfirmation(phoneNumber: <span class="text-secondary">string</span>, fullName: <span class="text-secondary">string</span>): Promise&lt;<span class="text-secondary">boolean</span>&gt; {
+    <span class="text-primary font-bold">try</span> {
+      <span class="text-primary font-bold">const</span> payload = {
+        messaging_product: <span class="text-secondary">'whatsapp'</span>,
+        to: phoneNumber,
+        type: <span class="text-secondary">'template'</span>,
+        template: {
+          name: <span class="text-secondary">'buddy_turnstile_welcome'</span>,
+          language: { code: <span class="text-secondary">'en_US'</span> },
+          components: [
+            {
+              type: <span class="text-secondary">'body'</span>,
+              parameters: [
+                { type: <span class="text-secondary">'text'</span>, text: fullName },
+                { type: <span class="text-secondary">'text'</span>, text: <span class="text-primary font-bold">new</span> Date().toLocaleTimeString(<span class="text-secondary">'en-US'</span>, { hour: <span class="text-secondary">'2-digit'</span>, minute: <span class="text-secondary">'2-digit'</span> }) },
+                { type: <span class="text-secondary">'text'</span>, text: <span class="text-secondary">'Main Lobby Turnstile A'</span> }
+              ]
+            }
+          ]
+        }
+      };
+
+      <span class="text-primary font-bold">const</span> resp = <span class="text-primary font-bold">await</span> axios.post(<span class="text-primary font-bold">this</span>.apiUrl, payload, {
+        headers: {
+          Authorization: <span class="text-secondary">`Bearer ${this.authToken}`</span>,
+          <span class="text-secondary">'Content-Type'</span>: <span class="text-secondary">'application/json'</span>
+        },
+        timeout: 2000
+      });
+
+      <span class="text-primary font-bold">return</span> resp.status === 200;
+    } <span class="text-primary font-bold">catch</span> (error: <span class="text-secondary">any</span>) {
+      <span class="text-tertiary">// Graceful failure: Notification failures do not block turnstile gate actuation</span>
+      console.warn(<span class="text-secondary">'[WhatsAppNotifier] Dispatch failed:'</span>, error?.response?.data || error.message);
+      <span class="text-primary font-bold">return</span> <span class="text-secondary font-bold">false</span>;
+    }
+  }
+}</pre>
+</div>
+<!-- TAB 5: docker-compose.yml -->
+<div class="tab-pane hidden" id="tab-docker">
+<pre class="text-on-surface select-all"><span class="text-tertiary"># =========================================================================</span>
+<span class="text-tertiary"># BUDDY Orchestration Manifest: Database, AI Engine, API &amp; Web Frontend</span>
+<span class="text-tertiary"># Run: docker compose up --build -d</span>
+<span class="text-tertiary"># =========================================================================</span>
+<span class="text-primary font-bold">version:</span> <span class="text-secondary">'3.9'</span>
+
+<span class="text-primary font-bold">services:</span>
+  <span class="text-tertiary"># 1. PostgreSQL 15 + pgvector 512-dim extension</span>
+  <span class="text-primary font-bold">db:</span>
+    <span class="text-primary font-bold">image:</span> <span class="text-secondary">pgvector/pgvector:pg15</span>
+    <span class="text-primary font-bold">container_name:</span> <span class="text-secondary">buddy-pgvector</span>
+    <span class="text-primary font-bold">environment:</span>
+      <span class="text-secondary">POSTGRES_DB:</span> buddy_production
+      <span class="text-secondary">POSTGRES_USER:</span> buddy_admin
+      <span class="text-secondary">POSTGRES_PASSWORD:</span> sec_prod_buddy_pg99!
+    <span class="text-primary font-bold">ports:</span>
+      - <span class="text-secondary">"5432:5432"</span>
+    <span class="text-primary font-bold">volumes:</span>
+      - <span class="text-secondary">buddy_pgdata:/var/lib/postgresql/data</span>
+      - <span class="text-secondary">./server/prisma/migrations:/docker-entrypoint-initdb.d</span>
+    <span class="text-primary font-bold">healthcheck:</span>
+      <span class="text-primary font-bold">test:</span> [<span class="text-secondary">"CMD-SHELL"</span>, <span class="text-secondary">"pg_isready -U buddy_admin -d buddy_production"</span>]
+      <span class="text-primary font-bold">interval:</span> 5s
+      <span class="text-primary font-bold">timeout:</span> 5s
+      <span class="text-primary font-bold">retries:</span> 5
+
+  <span class="text-tertiary"># 2. Python 3.11 + InsightFace Buffalo_L GPU Inference Engine</span>
+  <span class="text-primary font-bold">face-service:</span>
+    <span class="text-primary font-bold">build:</span>
+      <span class="text-primary font-bold">context:</span> ./face-service
+      <span class="text-primary font-bold">dockerfile:</span> Dockerfile
+    <span class="text-primary font-bold">container_name:</span> <span class="text-secondary">buddy-face-engine</span>
+    <span class="text-primary font-bold">ports:</span>
+      - <span class="text-secondary">"8000:8000"</span>
+    <span class="text-primary font-bold">deploy:</span>
+      <span class="text-primary font-bold">resources:</span>
+        <span class="text-primary font-bold">reservations:</span>
+          <span class="text-primary font-bold">devices:</span>
+            - <span class="text-primary font-bold">driver:</span> nvidia
+              <span class="text-primary font-bold">count:</span> 1
+              <span class="text-primary font-bold">capabilities:</span> [gpu]
+    <span class="text-primary font-bold">depends_on:</span>
+      db:
+        <span class="text-primary font-bold">condition:</span> service_healthy
+
+  <span class="text-tertiary"># 3. Node 20 Express TypeScript Orchestrator + WebSocket Frame Ingest</span>
+  <span class="text-primary font-bold">server:</span>
+    <span class="text-primary font-bold">build:</span>
+      <span class="text-primary font-bold">context:</span> ./server
+      <span class="text-primary font-bold">dockerfile:</span> Dockerfile
+    <span class="text-primary font-bold">container_name:</span> <span class="text-secondary">buddy-api-gateway</span>
+    <span class="text-primary font-bold">environment:</span>
+      <span class="text-secondary">DATABASE_URL:</span> postgresql://buddy_admin:sec_prod_buddy_pg99!@db:5432/buddy_production
+      <span class="text-secondary">FACE_SERVICE_URL:</span> http://face-service:8000
+      <span class="text-secondary">PORT:</span> 4000
+      <span class="text-secondary">WHATSAPP_PHONE_NUMBER_ID:</span> 1048293781920
+      <span class="text-secondary">WHATSAPP_BEARER_TOKEN:</span> prod_live_meta_key_demo
+    <span class="text-primary font-bold">ports:</span>
+      - <span class="text-secondary">"4000:4000"</span>
+    <span class="text-primary font-bold">depends_on:</span>
+      - db
+      - face-service
+
+  <span class="text-tertiary"># 4. React 18 / Vite Real-Time Canvas Client</span>
+  <span class="text-primary font-bold">client:</span>
+    <span class="text-primary font-bold">build:</span>
+      <span class="text-primary font-bold">context:</span> ./client
+      <span class="text-primary font-bold">dockerfile:</span> Dockerfile
+    <span class="text-primary font-bold">container_name:</span> <span class="text-secondary">buddy-web-kiosk</span>
+    <span class="text-primary font-bold">ports:</span>
+      - <span class="text-secondary">"3000:80"</span>
+    <span class="text-primary font-bold">depends_on:</span>
+      - server
+
+<span class="text-primary font-bold">volumes:</span>
+  <span class="text-primary font-bold">buddy_pgdata:</span></pre>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Terminal & Vitest Verification Engine -->
+<section class="w-full px-space-lg py-space-md" id="quickstartTerminal">
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-high">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-inverse-surface flex items-center justify-center text-inverse-on-surface">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Interactive Verification Terminal &amp; Test Suite</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live execution simulation across all 3 modules.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-sm text-label-sm font-semibold transition-all shadow-sm active:scale-95" id="simulateTestBtn" onclick="runTestSimulation()">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>Run Vitest Suite (pnpm test)</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface hover:bg-surface-container transition-colors" onclick="clearTerminalLogs()" title="Clear console">
+<span class="material-symbols-outlined text-[18px]">clear_all</span>
+</button>
+</div>
+</div>
+<!-- Pseudo Terminal Console Window -->
+<div class="w-full bg-inverse-surface text-inverse-on-surface rounded-xl p-space-md font-mono text-body-sm shadow-inner flex flex-col gap-1 min-h-[220px]">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-outline-variant/30 text-label-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-secondary inline-block"></span>
+<span class="text-surface-variant ml-2">bash - buddy-cluster-node-01</span>
+</div>
+<span class="text-surface-dim">Node 20.11.1 • Cuda 12.2</span>
+</div>
+<div class="flex flex-col space-y-1 overflow-y-auto max-h-64 pr-2" id="terminalOutput">
+<div class="text-surface-dim font-sans text-label-sm">// Terminal ready. Run Vitest suite or docker commands above.</div>
+<div class="flex items-center gap-2">
+<span class="text-secondary font-bold">$</span>
+<span class="text-on-primary-container">docker compose --profile test ps</span>
+</div>
+<div class="text-surface-variant">
+            NAME                IMAGE                      COMMAND                  SERVICE             STATUS
+            buddy-pgvector      pgvector/pgvector:pg15     "docker-entrypoint.s…"   db                  Up (healthy) :5432
+            buddy-face-engine   buddy-face-engine:latest   "uvicorn main:app --…"   face-service        Up (healthy) :8000
+            buddy-api-gateway   buddy-api:latest           "pnpm start"             server              Up :4000
+          </div>
+<div class="flex items-center gap-2 mt-2">
+<span class="text-secondary font-bold">$</span>
+<span class="text-on-primary-container">curl -s http://localhost:8000/health</span>
+</div>
+<div class="text-secondary-fixed">
+            {"status":"READY","model":"buffalo_l","gpu_accelerated":true,"onnx_provider":"CUDAExecutionProvider"}
+          </div>
+</div>
+</div>
+<!-- Test Matrix Table Summary (Module Coverage) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-2">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Module 1 (pgvector)</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">5 / 5 Tests Passed</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">HNSW indexing, 512-d unit sphere norm validation, cosine distance cutoff test.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Module 2 (Pipeline &amp; Locks)</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">6 / 6 Tests Passed</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Backpressure frame drop under load, 4-hour dedup LRU, RetinaFace bounding boxes.</p>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase">Module 3 (HR &amp; Notifiers)</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface">3 / 3 Tests Passed</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">WhatsApp Cloud template mock payloads, candidate guest QR flow, turnstile relay.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive JavaScript Handling Code Tabs, Console Simulator, and Copy Actions -->
+<script>
+    // Tab switching controller
+    function switchTab(tabId) {
+      // Hide all panes
+      const panes = document.querySelectorAll('.tab-pane');
+      panes.forEach(p => p.classList.add('hidden'));
+
+      // Deactivate all buttons
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      // Show targeted pane
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) {
+        targetPane.classList.remove('hidden');
+      }
+
+      // Activate clicked button
+      const btnMap = {
+        'tab-schema': 'btn-schema',
+        'tab-recognition': 'btn-recognition',
+        'tab-python': 'btn-python',
+        'tab-whatsapp': 'btn-whatsapp',
+        'tab-docker': 'btn-docker'
+      };
+
+      const pathMap = {
+        'tab-schema': 'server/prisma/migrations/001_pgvector_init.sql',
+        'tab-recognition': 'server/src/services/recognition.service.ts',
+        'tab-python': 'face-service/main.py',
+        'tab-whatsapp': 'server/src/providers/WhatsAppNotifier.ts',
+        'tab-docker': 'docker-compose.yml'
+      };
+
+      const activeBtn = document.getElementById(btnMap[tabId]);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+        activeBtn.classList.remove('text-on-surface-variant');
+      }
+
+      const pathElem = document.getElementById('tabPathIndicator');
+      if (pathElem && pathMap[tabId]) {
+        pathElem.textContent = pathMap[tabId];
+      }
+    }
+
+    // Toggle folders in the file tree
+    function toggleFolder(folderId, triggerElem) {
+      const folder = document.getElementById(folderId);
+      if (folder) {
+        const isHidden = folder.classList.contains('hidden');
+        if (isHidden) {
+          folder.classList.remove('hidden');
+          triggerElem.parentElement.removeAttribute('data-open');
+        } else {
+          folder.classList.add('hidden');
+          triggerElem.parentElement.setAttribute('data-open', 'false');
+        }
+      }
+    }
+
+    // Copy snippet button handler
+    function copyActiveCodeBlock() {
+      const activePane = document.querySelector('.tab-pane:not(.hidden)');
+      if (activePane) {
+        const text = activePane.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          alert('Code snippet copied to clipboard.');
+        }).catch(() => {
+          // fallback
+        });
+      }
+    }
+
+    // Copy one-liner run command
+    function copyDockerRunCommand() {
+      const cmd = "docker compose up -d --build";
+      navigator.clipboard.writeText(cmd).then(() => {
+        const feedback = document.getElementById('copyFeedback');
+        if (feedback) {
+          feedback.textContent = 'done';
+          setTimeout(() => { feedback.textContent = 'content_copy'; }, 2000);
+        }
+      });
+    }
+
+    // Vitest Simulator Terminal
+    function runTestSimulation() {
+      const term = document.getElementById('terminalOutput');
+      const btn = document.getElementById('simulateTestBtn');
+      if (!term) return;
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const startDiv = document.createElement('div');
+      startDiv.className = 'mt-3 flex items-center gap-2';
+      startDiv.innerHTML = '<span class="text-secondary font-bold">$</span><span class="text-on-primary-container">pnpm --filter server test:unit</span>';
+      term.appendChild(startDiv);
+
+      const logs = [
+        '<span class="text-surface-variant">RUN  v1.4.0 /workspace/buddy</span>',
+        '<span class="text-secondary-fixed">✓ src/db/__tests__/pgvector.test.ts (5 tests) 142ms</span>',
+        '<span class="text-surface-dim pl-4">✓ validates 512-dim unit sphere normalization</span>',
+        '<span class="text-surface-dim pl-4">✓ executes cosine operator (&lt;=&gt;) below 0.38 threshold</span>',
+        '<span class="text-secondary-fixed">✓ src/services/__tests__/recognition.test.ts (6 tests) 289ms</span>',
+        '<span class="text-surface-dim pl-4">✓ drops incoming frame when isProcessing === true</span>',
+        '<span class="text-surface-dim pl-4">✓ updates 4-hour in-memory attendance cooldown</span>',
+        '<span class="text-secondary-fixed">✓ src/providers/__tests__/whatsapp.test.ts (3 tests) 88ms</span>',
+        '<span class="text-surface-dim pl-4">✓ handles transient Meta Cloud API timeouts gracefully</span>',
+        '<span class="text-secondary font-bold mt-1">Test Files  3 passed (3)</span>',
+        '<span class="text-secondary font-bold">Tests       14 passed (14)</span>',
+        '<span class="text-surface-dim">Duration    612ms (transform 112ms, setup 42ms, collect 86ms, tests 372ms)</span>'
+      ];
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < logs.length) {
+          const l = document.createElement('div');
+          l.innerHTML = logs[i];
+          term.appendChild(l);
+          term.scrollTop = term.scrollHeight;
+          i++;
+        } else {
+          clearInterval(interval);
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+        }
+      }, 70);
+    }
+
+    function clearTerminalLogs() {
+      const term = document.getElementById('terminalOutput');
+      if (term) {
+        term.innerHTML = '<div class="text-surface-dim font-sans text-label-sm">// Terminal cleared.</div>';
+      }
+    }
+  </script>
+</div></main></div></body></html>
